@@ -1,4 +1,4 @@
-inherit qrsdk_base_ipk
+inherit psdk-extract-pkg
 
 #License applicable to the recipe file only,  not to the packages installed by this recipe.
 LICENSE = "BSD-3-Clause-Clear"

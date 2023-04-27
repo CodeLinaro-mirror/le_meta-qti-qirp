@@ -1,6 +1,6 @@
-# License applies to this recipe code, not to the packages installed by this recipe
-inherit qrsdk_base_ipk
+inherit psdk-extract-pkg
 
+# License applies to this recipe code, not to the packages installed by this recipe
 LICENSE = "BSD-3-clause-clear"
 
 # the information of function sdk package(s)
