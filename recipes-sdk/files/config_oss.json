@@ -1,10 +1,10 @@
 {
-    "version": "0.1",
     "function_sdks": [
         {
-            "name": "Robotics function SDK",
+            "name": "qti-robotics",
+            "description":"QIRF SDK OSS part",
             "version": "",
-            "path": "robotics function sdk",
+            "path": "",
             "download": {
                 "downloadable": false,
                 "suite_id": 0,
@@ -16,14 +16,15 @@
                     "from": [
                         "qti-robotics/*"
                     ],
-                    "tag": "robotics function sdk"
+                    "tag": "all files"
                 }
             ]
         },
         {
-            "name": "QIM SDK",
+            "name": "qti-qim",
+            "description":"QIM SDK",
             "version": "",
-            "path": "qim_sdk",
+            "path": "",
             "download": {
                 "downloadable": false,
                 "suite_id": 0,
@@ -35,7 +36,7 @@
                     "from": [
                         "qti-qim/*"
                     ],
-                    "tag": "qim sdk"
+                    "tag": "all files"
                 }
             ]
         }

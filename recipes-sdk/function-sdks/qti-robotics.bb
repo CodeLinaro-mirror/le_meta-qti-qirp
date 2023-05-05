@@ -1,10 +1,12 @@
-inherit psdk-extract-pkg
+inherit psdk-extract
 
 #License applicable to the recipe file only,  not to the packages installed by this recipe.
 LICENSE = "BSD-3-Clause-Clear"
 
 # the information of function sdk package(s)
-FILESPATH =+ "${TOPDIR}/function_sdk/qirf_sdk/:"
+CONFIGFILE = "${@d.getVar('CONFIG_OSS_SELECT')}"
+SDKSPATH = "${TOPDIR}/function_sdk/qirf_sdk/robotics_function_sdk_oss.tar.gz"
 
-SRC_URI = "file://opkg.conf"
-SRC_URI =+ "file://robotics_function_sdk_oss.tar.gz"
+FILES_SKIP = "${D}/${PN}/packages_oss \
+              ${D}/${PN}/pathplan \
+              "
