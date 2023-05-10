@@ -10,3 +10,4 @@ SDKSPATH = "${TOPDIR}/function_sdk/qirf_sdk/robotics_function_sdk_oss.tar.gz"
 FILES_SKIP = "${D}/${PN}/packages_oss \
               ${D}/${PN}/pathplan \
               "
+do_fetch_extra[depends] += "${@bb.utils.contains('BUILD_QIRF_SDK_SOURCE', 'True', 'robotics-oss-populate:do_populate_artifacts', '', d)}"
