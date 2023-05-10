@@ -17,4 +17,4 @@ PV = "1.0.0"
 
 # The functionality of qirp SDK
 DEPENDS += "qti-qim"
-# DEPENDS += "qti-robotics"
+DEPENDS += "qti-robotics"
