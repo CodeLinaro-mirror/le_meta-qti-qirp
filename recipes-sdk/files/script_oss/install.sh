@@ -10,7 +10,7 @@ PKG_LIST_DIR="/var/lib/opkg/sdk"
 PKG_LIST_FILE="$PKG_LIST_DIR/$SDK_NAME.list"
 
 ALL_PKGS="\
-    packagegroup-qti-qirp \
+    qirp-sdk \
 "
 
 # check permission for execute this script
