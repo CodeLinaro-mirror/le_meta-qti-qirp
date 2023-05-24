@@ -6,7 +6,7 @@
 SDK_NAME="QIRP_SDK"
 
 FOUND_PKGS=()
-PKG_LIST_DIR="/var/lib/opkg/sdk"
+PKG_LIST_DIR="/var/lib/sdk"
 PKG_LIST_FILE="$PKG_LIST_DIR/$SDK_NAME.list"
 
 ALL_PKGS="\
@@ -23,7 +23,7 @@ function check_permission() {
 
 # scan packages in current path
 function scan_packages() {
-    FOUND_PKGS=`find . -name "*.ipk" \
+    FOUND_PKGS=`find . -name "*.ipk" -o -name "*.deb" \
         | grep -v "\-dbg_" \
         | grep -v "\-dev_" \
         | grep -v "\-staticdev_" \
@@ -32,7 +32,16 @@ function scan_packages() {
 
 # install packages and save list to file
 function install_packages() {
-    opkg install --force-reinstall --force-depends --force-overwrite $FOUND_PKGS
+    
+    if lsb_release -a 2>/dev/null | grep -q "Ubuntu"; then
+        install_command="dpkg -i --force-overwrite --force-depends "
+    else
+        install_command="opkg install --force-reinstall --force-depends --force-overwrite"
+    fi
+
+    for PKG_FILE in $FOUND_PKGS; do
+        $install_command $PKG_FILE
+    done
 
     if [ ! -d "$PKG_LIST_DIR" ]; then
         mkdir -p "$PKG_LIST_DIR"

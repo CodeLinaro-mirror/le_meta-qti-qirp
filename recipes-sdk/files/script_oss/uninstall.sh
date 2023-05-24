@@ -6,7 +6,7 @@
 SDK_NAME="QIRP_SDK"
 
 REMOVE_PKGS=()
-PKG_LIST_FILE="/var/lib/opkg/sdk/$SDK_NAME.list"
+PKG_LIST_FILE="/var/lib/sdk/$SDK_NAME.list"
 
 # check permission for execute this script
 function check_permission() {
@@ -29,11 +29,19 @@ function main() {
         exit 1
     fi
 
+    if lsb_release -a 2>/dev/null | grep -q "Ubuntu"; then
+        uninstall_command="dpkg -r --force-depends"
+    else
+        uninstall_command="opkg remove --force-depends --force-remove"
+    fi
+
     for pkg in `cat $PKG_LIST_FILE`; do
         REMOVE_PKGS="$REMOVE_PKGS $pkg"
     done
 
-    opkg remove --force-depends --force-remove $REMOVE_PKGS
+    for PKG_FILE in $REMOVE_PKGS; do
+        $uninstall_command $PKG_FILE
+    done
 
     rm -rf $PKG_LIST_FILE
 }

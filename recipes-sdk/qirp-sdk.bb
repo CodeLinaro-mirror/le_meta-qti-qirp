@@ -7,7 +7,7 @@ SRC_URI = "file://${@d.getVar('CONFIG_OSS_SELECT')}"
 SRC_URI =+ "file://script_oss"
 
 # The path infos of qirp content
-SAMPLES_PATH = "${TOPDIR}/workspace/src/vendor/qcom/opensource/qirp-os"
+SAMPLES_PATH = "${TOPDIR}/workspace/src/vendor/qcom/opensource/qirp-oss"
 TOOLCHAIN_PATH = "${TOPDIR}/SDK"
 SETUP_PATH = "${FILE_DIRNAME}/files/setup.sh"
 
