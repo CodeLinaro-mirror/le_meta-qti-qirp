@@ -10,6 +10,7 @@ SRC_URI =+ "file://script_oss"
 SAMPLES_PATH = "${TOPDIR}/workspace/src/vendor/qcom/opensource/qirp-oss"
 TOOLCHAIN_PATH = "${TOPDIR}/SDK"
 SETUP_PATH = "${FILE_DIRNAME}/files/setup_compile_env.sh"
+SETUP_SCRIPT_PATH = "${FILE_DIRNAME}/files/qirp-setup.sh"
 
 # The name and version of qirp SDK artifact
 SDK_PN = "qirp_sdk"
