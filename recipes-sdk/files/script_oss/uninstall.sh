@@ -6,7 +6,7 @@
 SDK_NAME="QIRP_SDK"
 
 REMOVE_PKGS=()
-PKG_LIST_FILE="/var/lib/sdk/$SDK_NAME.list"
+PKG_LIST_FILE="/data/sdk/$SDK_NAME.list"
 
 # check permission for execute this script
 function check_permission() {

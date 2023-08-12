@@ -7,5 +7,3 @@ LICENSE = "BSD-3-clause-clear"
 CONFIGFILE = "${@d.getVar('CONFIG_OSS_SELECT')}"
 SDKSPATH = "${TOPDIR}/function_sdk/qim_sdk/packages.zip"
 
-FILES_SKIP = "${D}/${PN}/*gst*"
-

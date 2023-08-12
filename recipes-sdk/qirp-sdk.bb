@@ -16,5 +16,5 @@ SDK_PN = "qirp_sdk"
 PV = "1.0.0"
 
 # The functionality of qirp SDK
-DEPENDS += "qti-qim"
-# DEPENDS += "qti-robotics"
+DEPENDS += "${@bb.utils.contains_any('BASEMACHINE', 'kalama', 'qti-qim', "", d)}"
+DEPENDS += "${@bb.utils.contains_any('BASEMACHINE', 'kalama', 'qti-robotics', "", d)}"
