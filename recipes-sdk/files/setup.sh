@@ -21,7 +21,7 @@ if [ ! -d "$SDK_TOP_DIR/toolchain/install_dir" ];then
   done
 
   #install qirp packages
-  for file in product*; do
+  for file in qirp*; do
     echo $file
     if [ -d "$file" ]; then
       cd $file
