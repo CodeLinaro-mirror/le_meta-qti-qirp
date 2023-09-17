@@ -17,4 +17,4 @@ PV = "1.0.0"
 
 # The functionality of qirp SDK
 DEPENDS += "${@bb.utils.contains_any('BASEMACHINE', 'kalama', 'qti-qim', "", d)}"
-DEPENDS += "${@bb.utils.contains_any('BASEMACHINE', 'kalama', 'qti-robotics', "", d)}"
+DEPENDS += "${@bb.utils.contains_any('BASEMACHINE', 'kalama qcs6490', 'qti-robotics', "", d)}"
