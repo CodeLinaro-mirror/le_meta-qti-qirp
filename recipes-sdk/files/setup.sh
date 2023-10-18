@@ -31,37 +31,31 @@ if [ ! -d "$SDK_TOP_DIR/toolchain/install_dir" ];then
     fi
   done
 cd $SDK_TOP_DIR
-
-
-#run sdk env setup
-export search_dir=$SDK_TOP_DIR/toolchain/install_dir/environment*linux
-for file in $search_dir;do
-  . "$file"
-done
-echo "run sdk env setup ok : $search_dir"
-
-#config multi-platform using platform_config.h
-DISTRO=$(cat $SDKTARGETSYSROOT/../../version-aarch64-oe-linux | grep -oP '(?<=Distro: )\S+')
-MACHINE=$(cat $SDKTARGETSYSROOT/etc/hostname)
-export MACHINE_DISTRO=$MACHINE'_'$DISTRO
-#echo $MACHINE_DISTRO
-#echo $SDKTARGETSYSROOT/usr/include/platform_config.h
-#echo $SDK_TOP_DIR/sample-code/Product_SDK_Samples/Applications/platform_config.h
-
-ln -sf $SDK_TOP_DIR/sample-code/Product_SDK_Samples/Applications/platform_config.h $SDKTARGETSYSROOT/usr/include/platform_config.h
 fi
 
 #install or uninstall qirp
 if [ "$1" == "uninstall" ]; then
   if [ -d "toolchain/install_dir" ]; then
     rm -rf toolchain/install_dir
-    rm -rf runtime/product*/*
+    rm -rf runtime/qirp*/*
   fi
   echo "uninstall qirp sdk "
 else
+  #run sdk env setup
   export search_dir=$SDK_TOP_DIR/toolchain/install_dir/environment*linux
   for file in $search_dir;do
     . "$file"
   done
+
+  # get work on which sp by MACHIE_DISTRO
+  DISTRO=$(cat $SDKTARGETSYSROOT/../../version-aarch64-oe-linux | grep -oP '(?<=Distro: )\S+')
+  MACHINE=$(cat $SDKTARGETSYSROOT/etc/hostname)
+  export MACHINE_DISTRO=$MACHINE'_'$DISTRO
+  #echo $MACHINE_DISTRO
+  #echo $SDKTARGETSYSROOT/usr/include/platform_config.h
+  #echo $SDK_TOP_DIR/sample-code/Product_SDK_Samples/Applications/platform_config.h
+  if [ ! -h $SDKTARGETSYSROOT/usr/include/platform_config.h ]; then
+    ln -sf $SDK_TOP_DIR/sample-code/Product_SDK_Samples/Applications/platform_config.h $SDKTARGETSYSROOT/usr/include/platform_config.h
+  fi
   echo "setup qirp sysroot done!"
 fi
