@@ -3,8 +3,10 @@ LICENSE = "BSD-3-Clause-Clear"
 
 inherit psdk-base psdk-package psdk-pickup
 
-SRC_URI = "file://${@d.getVar('CONFIG_OSS_SELECT')}"
-SRC_URI =+ "file://script_oss"
+SRC_URI = "file://${@d.getVar('CONFIG_SELECT')}"
+SRC_URI =+ "file://install.sh"
+SRC_URI =+ "file://uninstall.sh"
+
 
 # The path infos of qirp content
 SAMPLES_PATH = "${TOPDIR}/workspace/src/vendor/qcom/opensource/qirp-oss"
@@ -16,5 +18,5 @@ SDK_PN = "qirp_sdk"
 PV = "1.0.0"
 
 # The functionality of qirp SDK
-DEPENDS += "${@bb.utils.contains_any('BASEMACHINE', 'kalama', 'qti-qim', "", d)}"
-DEPENDS += "${@bb.utils.contains_any('BASEMACHINE', 'kalama qcs6490', 'qti-robotics', "", d)}"
+DEPENDS += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qti-qim', "", d)}"
+DEPENDS += "${@bb.utils.contains_any('MACHINE', '', 'qti-robotics', "", d)}"

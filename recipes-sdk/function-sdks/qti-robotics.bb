@@ -4,7 +4,7 @@ inherit psdk-extract
 LICENSE = "BSD-3-Clause-Clear"
 
 # the information of function sdk package(s)
-CONFIGFILE = "${@d.getVar('CONFIG_OSS_SELECT')}"
+CONFIGFILE = "${@d.getVar('CONFIG_SELECT')}"
 SDKSPATH = "${TOPDIR}/function_sdk/qirf_sdk/robotics_function_sdk_oss.tar.gz"
 
 FILES_SKIP = "${D}/${PN}/packages_oss \

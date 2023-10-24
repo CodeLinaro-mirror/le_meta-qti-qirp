@@ -4,6 +4,6 @@ inherit psdk-extract
 LICENSE = "BSD-3-clause-clear"
 
 # the information of function sdk package(s)
-CONFIGFILE = "${@d.getVar('CONFIG_OSS_SELECT')}"
+CONFIGFILE = "${@d.getVar('CONFIG_SELECT')}"
 SDKSPATH = "${TOPDIR}/function_sdk/qim_sdk/packages.zip"
 
