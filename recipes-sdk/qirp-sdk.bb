@@ -13,7 +13,7 @@ SETUP_PATH = "${FILE_DIRNAME}/files/setup.sh"
 
 # The name and version of qirp SDK artifact
 SDK_PN = "qirp_sdk"
-PV = "1.0.0"
+PV = "1.0.2"
 
 # The functionality of qirp SDK
 DEPENDS += "${@bb.utils.contains_any('BASEMACHINE', 'kalama', 'qti-qim', "", d)}"
