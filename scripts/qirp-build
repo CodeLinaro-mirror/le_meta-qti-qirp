@@ -1,0 +1,81 @@
+#!/bin/bash
+#
+#Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+#SPDX-License-Identifier: BSD-3-Clause-Clear
+#
+
+BITBAKE_COMMAND_BASE_SDK="qcom-robotics-console-image -c populate_sdk"
+BITBAKE_COMMAND_QIRP_SDK="qirp-sdk"
+
+APICHECK_ENABLED=1
+
+ERROR(){
+    local message="$1"
+    echo -e "\e[91mError: $message\e[0m"
+}
+
+usage() {
+    echo "Usage: $0 [--noapicheck] [-h]"
+    echo "  --noapicheck             Disable apicheck"
+    echo "  -h                       Display this help message"
+    exit 1
+}
+
+start_apicheck() {
+    echo "Starting API check..."
+}
+
+check_dependencies() {
+    if ! command -v roscore &> /dev/null; then
+        echo "ROS is not installed. Please install ROS."
+    else
+        echo "ROS is installed."
+    fi
+
+    if ! command -v colcon &> /dev/null; then
+        echo "colcon is not installed. Please install colcon."
+    else
+        echo "colcon is installed."
+    fi
+
+    if ! command -v gtest &> /dev/null; then
+        echo "gtest is not installed. Please install gtest."
+    else
+        echo "gtest is installed."
+    fi
+}
+
+compile_qirp-sdk(){
+    echo "Running BitBake with the command: bitbake $BITBAKE_COMMAND_BASE_SDK"
+    bitbake $BITBAKE_COMMAND_BASE_SDK;
+    echo "BitBake completed successfully. Running BitBake with the command: bitbake $BITBAKE_COMMAND_QIRP_SDK"
+    bitbake $BITBAKE_COMMAND_QIRP_SDK
+    if [ $APICHECK_ENABLED -eq 1 ]; then
+        echo "Running apichecl..."
+        ficheck_dependencies
+        start_apicheck
+    else
+        echo "Running without apicheck"
+    fi
+}
+
+if [ $# -eq 0 ]; then
+     compile_qirp-sdk
+fi
+
+while [ "$1" != "" ]; do
+    case "$1" in
+        --noapicheck)
+            APICHECK_ENABLED=0
+            compile_qirp-sdk
+            ;;
+        -h)
+            usage
+            ;;
+        *)
+            echo "Invalid option: $1" >&2
+            usage
+            ;;
+    esac
+    shift
+done
