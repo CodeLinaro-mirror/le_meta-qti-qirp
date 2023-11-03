@@ -49,11 +49,11 @@ function add_var() {
         fi
     fi
 
-    if [[ ":${LD_LIBRARY}:" != *":${prefix}${SDK_LD_LIBRARY}:"* ]]; then
-        if [ -n "$LD_LIBRARY" ]; then
-            export LD_LIBRARY=${prefix}${SDK_LD_LIBRARY_PATH}:${LD_LIBRARY}
+    if [[ ":${LD_LIBRARY_PATH}:" != *":${prefix}${SDK_LD_LIBRARY_PATH}:"* ]]; then
+        if [ -n "$LD_LIBRARY_PATH" ]; then
+            export LD_LIBRARY_PATH=${prefix}${SDK_LD_LIBRARY_PATH}:${LD_LIBRARY_PATH}
         else
-            export LD_LIBRARY=${prefix}${SDK_LD_LIBRARY_PATH}
+            export LD_LIBRARY_PATH=${prefix}${SDK_LD_LIBRARY_PATH}
         fi
     fi
 
