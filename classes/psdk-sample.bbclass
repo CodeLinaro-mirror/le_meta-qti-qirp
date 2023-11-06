@@ -16,11 +16,13 @@ def check_and_sync_sample_codes(d):
 do_install[postfuncs] += "${@check_and_sync_sample_codes(d)}"
 
 sync_sample_codes() {
+    
     bbnote "******  git clone sample codes now : sync path is :*******"
-
-    #orgnanize sample codes
-    cd ${SAMPLES_PATH}
     pwd
+    
+    #orgnanize sample codes
+    install -d ${SAMPLES_PATH}
+    cd ${SAMPLES_PATH}
 
     #get all sample code link and assign to LINK array
     tempfile_a=$(mktemp)

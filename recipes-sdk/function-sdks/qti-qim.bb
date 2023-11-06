@@ -5,5 +5,5 @@ LICENSE = "BSD-3-clause-clear"
 
 # the information of function sdk package(s)
 CONFIGFILE = "${@d.getVar('CONFIG_SELECT')}"
-SDKSPATH = "${TOPDIR}/function_sdk/qim_sdk/packages.zip"
+SDKSPATH = "${QIRP_TOP_DIR}/function_sdk/qim_sdk/packages.zip"
 

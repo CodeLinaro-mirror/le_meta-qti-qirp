@@ -5,7 +5,7 @@ LICENSE = "BSD-3-Clause-Clear"
 
 # the information of function sdk package(s)
 CONFIGFILE = "${@d.getVar('CONFIG_SELECT')}"
-SDKSPATH = "${TOPDIR}/function_sdk/qirf_sdk/robotics_function_sdk_oss.tar.gz"
+SDKSPATH = "${QIRP_TOP_DIR}/function_sdk/qirf_sdk/robotics_function_sdk_oss.tar.gz"
 
 FILES_SKIP = "${D}/${PN}/packages_oss \
               ${D}/${PN}/pathplan \
