@@ -4,7 +4,8 @@
 #SPDX-License-Identifier: BSD-3-Clause-Clear
 #
 
-BITBAKE_COMMAND_BASE_SDK="qcom-robotics-console-image -c populate_sdk"
+BITBAKE_IMAGE="qcom-robotics-console-image"
+BITBAKE_COMMAND_BASE_SDK="-c populate_sdk"
 BITBAKE_COMMAND_QIRP_SDK="qirp-sdk"
 
 APICHECK_ENABLED=1
@@ -15,7 +16,7 @@ ERROR(){
 }
 
 usage() {
-    echo "Usage: $0 [--noapicheck] [-h]"
+    echo "Usage: $0 [image name] [--noapicheck] [-h]"
     echo "  --noapicheck             Disable apicheck"
     echo "  -h                       Display this help message"
     exit 1
@@ -46,13 +47,13 @@ check_dependencies() {
 }
 
 compile_qirp-sdk(){
-    echo "Running BitBake with the command: bitbake $BITBAKE_COMMAND_BASE_SDK"
-    bitbake $BITBAKE_COMMAND_BASE_SDK;
+    echo "Running BitBake with the command: bitbake $BITBAKE_IMAGE $BITBAKE_COMMAND_BASE_SDK"
+    bitbake $BITBAKE_IMAGE $BITBAKE_COMMAND_BASE_SDK;
     echo "BitBake completed successfully. Running BitBake with the command: bitbake $BITBAKE_COMMAND_QIRP_SDK"
     bitbake $BITBAKE_COMMAND_QIRP_SDK
     if [ $APICHECK_ENABLED -eq 1 ]; then
         echo "Running apichecl..."
-        ficheck_dependencies
+        check_dependencies
         start_apicheck
     else
         echo "Running without apicheck"
@@ -60,20 +61,29 @@ compile_qirp-sdk(){
 }
 
 if [ $# -eq 0 ]; then
-     compile_qirp-sdk
+    echo "Please input the image name..."
+fi
+
+if [ $# -gt 0 ]; then
+    if [ $# -gt 1 ]; then
+        BITBAKE_IMAGE=$1
+    fi
+    if [ $# -eq 2 ]; then
+        case "$2" in
+            --noapicheck)
+                APICHECK_ENABLED=0
+                ;;
+            -h)
+                usage
+                ;;
+        esac
+    fi
+    compile_qirp-sdk
 fi
 
 while [ "$1" != "" ]; do
     case "$1" in
-        --noapicheck)
-            APICHECK_ENABLED=0
-            compile_qirp-sdk
-            ;;
         -h)
-            usage
-            ;;
-        *)
-            echo "Invalid option: $1" >&2
             usage
             ;;
     esac
