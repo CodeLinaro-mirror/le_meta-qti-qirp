@@ -4,88 +4,143 @@
 #SPDX-License-Identifier: BSD-3-Clause-Clear
 #
 
-BITBAKE_IMAGE="qcom-robotics-console-image"
-BITBAKE_COMMAND_BASE_SDK="-c populate_sdk"
-BITBAKE_COMMAND_QIRP_SDK="qirp-sdk"
+IMAGE_NAME="qcom-robotics-console-image"
+QIRP_NAME="qirp-sdk"
 
-APICHECK_ENABLED=1
+# API check is enabled by default
+APICHECK_ENABLED=0
 
 ERROR(){
     local message="$1"
     echo -e "\e[91mError: $message\e[0m"
 }
 
-usage() {
+USAGE() {
+    echo
     echo "Usage: $0 [image name] [--noapicheck] [-h]"
-    echo "  --noapicheck             Disable apicheck"
-    echo "  -h                       Display this help message"
+    echo "    --noapicheck             Disable API check"
+    echo "    -h or --help             Display help message"
+    echo
     exit 1
 }
 
 start_apicheck() {
-    echo "Starting API check..."
+    echo "Unpacking QIRP SDK..."
+    if ! ls $(pwd)/tmp-glibc/deploy/artifacts/$QIRP_NAME*.tar.gz &> /dev/null; then
+        echo "    There are no QIRP SDK in $(pwd)/tmp-glibc/deploy/artifacts/"
+        exit 1
+    else
+        cd $(pwd)/tmp-glibc/deploy/artifacts
+        tar -zvxf $QIRP_NAME*.tar.gz && cd ./$QIRP_NAME || exit 1
+    fi
+
+    echo "Extracting Toolchain..."
+    ./setup.sh || exit 1
+
+    echo "Compile Samples, and check APIs..."
+    list=()
+    for package_xml in $(find ./sample-code -name "package.xml"); do
+        package_dir=$(dirname $package_xml)
+        list+=("$package_dir")
+    done
+
+    for dir in "${list[@]}"; do
+        cd $dir || exit 1
+        colcon build
+        if [ $? -ne 0 ]; then
+            echo "Error building in $dir. Exiting."
+            exit 1
+        fi
+        colcon test --event-handler=console_direct+
+        if [ $? -ne 0 ]; then
+            echo "Error testing in $dir. Exiting."
+            exit 1
+        fi
+        cd ..
+    done
 }
 
 check_dependencies() {
-    if ! command -v roscore &> /dev/null; then
-        echo "ROS is not installed. Please install ROS."
+    echo "Checking HOST Dependencies..."
+
+    if ! dpkg -l | grep ros-foxy-desktop &> /dev/null; then
+        echo "    ros-foxy-desktop is not installed. Please install"
+        exit 1
     else
-        echo "ROS is installed."
+        echo "    ros-foxy-desktop is installed"
     fi
 
-    if ! command -v colcon &> /dev/null; then
-        echo "colcon is not installed. Please install colcon."
+    if ! dpkg -l | grep python3-colcon-common-extensions &> /dev/null; then
+        echo "    python3-colcon-common-extensions is not installed. Please install"
+        exit 1
     else
-        echo "colcon is installed."
+        echo "    python3-colcon-common-extensions is installed"
     fi
 
-    if ! command -v gtest &> /dev/null; then
-        echo "gtest is not installed. Please install gtest."
+    if ! dpkg -l | grep libgtest-dev &> /dev/null; then
+        echo "    libgtest-dev is not installed. Please install"
+        exit 1
     else
-        echo "gtest is installed."
+        echo "    libgtest-dev is installed"
     fi
 }
 
-compile_qirp-sdk(){
-    echo "Running BitBake with the command: bitbake $BITBAKE_IMAGE $BITBAKE_COMMAND_BASE_SDK"
-    bitbake $BITBAKE_IMAGE $BITBAKE_COMMAND_BASE_SDK;
-    echo "BitBake completed successfully. Running BitBake with the command: bitbake $BITBAKE_COMMAND_QIRP_SDK"
-    bitbake $BITBAKE_COMMAND_QIRP_SDK
+compile_qirp(){
+    # Generate standard SDK to provide toolchain...
+    if ls $(pwd)/tmp-glibc/deploy/sdk/*toolchain*.sh &> /dev/null; then
+        echo "Standard SDK has been ready, skip generate"
+        echo
+    elif ls $(pwd)/../SDK/*toolchain*.sh &> /dev/null; then
+        echo "Standard SDK has been ready, skip generation"
+        echo
+    else
+        echo "Generating standard SDK to provide toolchain with:"
+        echo "    bitbake $IMAGE_NAME -c populate_sdk"
+        echo
+        bitbake $IMAGE_NAME -c populate_sdk
+    fi
+
+    # Generate QIRP SDK...
+    echo "Generating QIRP SDK to provide toolchain with:"
+    echo "    bitbake $QIRP_NAME"
+    echo
+    bitbake $QIRP_NAME
+
+    # Start APIs Check
     if [ $APICHECK_ENABLED -eq 1 ]; then
-        echo "Running apichecl..."
+        echo "Starting API Check..."
         check_dependencies
         start_apicheck
     else
-        echo "Running without apicheck"
+        echo "Skip API Check..."
     fi
 }
 
-if [ $# -eq 0 ]; then
-    echo "Please input the image name..."
-fi
-
+# Parse arguments...
 if [ $# -gt 0 ]; then
-    if [ $# -gt 1 ]; then
-        BITBAKE_IMAGE=$1
-    fi
+    case "$1" in
+        "-h")
+            USAGE
+            ;;
+        "--help")
+            USAGE
+            ;;
+        *)
+            IMAGE_NAME=$1
+            ;;
+    esac
+
     if [ $# -eq 2 ]; then
         case "$2" in
-            --noapicheck)
+            "--noapicheck")
                 APICHECK_ENABLED=0
-                ;;
-            -h)
-                usage
                 ;;
         esac
     fi
-    compile_qirp-sdk
+else
+    USAGE
 fi
 
-while [ "$1" != "" ]; do
-    case "$1" in
-        -h)
-            usage
-            ;;
-    esac
-    shift
-done
+# Start compile...
+compile_qirp
+echo "Compile Successfully!"

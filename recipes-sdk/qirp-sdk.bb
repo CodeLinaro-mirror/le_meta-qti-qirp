@@ -14,9 +14,9 @@ TOOLCHAIN_PATH = "${TOPDIR}/SDK"
 SETUP_PATH = "${FILE_DIRNAME}/files/setup.sh"
 
 # The name and version of qirp SDK artifact
-SDK_PN = "qirp_sdk"
+SDK_PN = "qirp-sdk"
 PV = "1.0.0"
 
 # The functionality of qirp SDK
-DEPENDS += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qti-qim', "", d)}"
-DEPENDS += "${@bb.utils.contains_any('MACHINE', '', 'qti-robotics', "", d)}"
+# DEPENDS += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qti-qim', "", d)}"
+# DEPENDS += "${@bb.utils.contains_any('MACHINE', '', 'qti-robotics', "", d)}"
