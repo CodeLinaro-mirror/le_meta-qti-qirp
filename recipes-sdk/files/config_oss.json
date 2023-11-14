@@ -3,8 +3,8 @@
         {
             "name": "qti-robotics",
             "description":"QIRF SDK OSS part",
-            "version": "",
-            "hashsum": "8ff91aa672ba6f6f5491c8ce78202759",
+            "version": "latest",
+            "hashsum": "latest",
             "path": "",
             "download": {
                 "downloadable": false,
@@ -24,8 +24,8 @@
         {
             "name": "qti-qim",
             "description":"QIM SDK",
-            "version": "",
-            "hashsum": "273b5cc386a7d28af51ece6eebf2cb2a",
+            "version": "latest",
+            "hashsum": "latest",
             "path": "",
             "download": {
                 "downloadable": false,
