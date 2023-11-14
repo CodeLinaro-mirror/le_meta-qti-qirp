@@ -51,12 +51,18 @@ organize_sdk_file () {
         bbfatal "No ${SDK_PN} packages generated, Robotics SDK functions will be missed! Please check and retry!"
     fi
 
-    # orgnanize sample codes
+    # orgnanize QIRP sample codes
     if ls ${SAMPLES_PATH}/* >/dev/null 2>&1; then
         install -d ${SSTATE_IN_DIR}/${SDK_PN}/sample-code
         cp -r ${SAMPLES_PATH}/* ${SSTATE_IN_DIR}/${SDK_PN}/sample-code/
     else
-        bbwarn "No Sample codes found in ${SAMPLES_PATH}, Please Note it!"
+        bbfatal "No Sample codes found in ${SAMPLES_PATH}, Please Note it!"
+    fi
+
+    # orgnanize robotics sample codes
+    if ls ${RECIPE_SYSROOT}/robotics-sample/* >/dev/null 2>&1; then
+       install -d ${SSTATE_IN_DIR}/${SDK_PN}/sample-code/Robotics-Modules
+       cp -r ${RECIPE_SYSROOT}/robotics-sample/* ${SSTATE_IN_DIR}/${SDK_PN}/sample-code/Robotics-Modules
     fi
 
     # orgnanize toolchain

@@ -3,14 +3,15 @@
 
 def check_and_sync_sample_codes(d):
     samples_path = d.getVar('SAMPLES_PATH')
+    sample_code_link = d.getVar('SAMPLE_CODE_LINK')
     if samples_path and  os.path.exists(samples_path):
-        bb.note("************ get sample code in local path, from github")
+        bb.note("************ get sample code in local path, from github************")
         pass
-    elif d.getVar('SAMPLE_CODE_LINK'):
-        bb.note("*************get sample code in local path, from github")
+    elif sample_code_link:
+        bb.note("*************get sample code in local path, from github************")
         return "sync_sample_codes"
     else :
-        bb.note("*************no qirp sample code******")
+        bb.warn("*************no qirp sample code************")
         pass
 
 do_install[postfuncs] += "${@check_and_sync_sample_codes(d)}"
@@ -41,10 +42,10 @@ sync_sample_codes() {
 def check_sample_codes(d):
     samples_path = d.getVar('ROBOTICS_SAMPLES_PATH')
     if samples_path and os.path.exists(samples_path):
-        bb.note("********get robotics sample code in local path")
+        bb.note("********get robotics sample code in local path********")
         return samples_path
     else :
-        bb.note("*********not get robotics sample code in local path, from github")
-        return d.getVar('Robotics_SAMPLE_CODE_LINK')
+        bb.note("*********not get robotics sample code in local path, from github*********")
+        return d.getVar('ROBOTICS_SAMPLE_CODE_LINK')
 
 SRC_URI += "${@check_sample_codes(d)}"
