@@ -112,9 +112,18 @@ function check_dest() {
         echo
     else
         #echo "use opkg tools to install packages"
-        if [ `grep -c "sdk" $OPKG_CONF` -eq '0' ]; then
-            #echo "no sdk specific dest, add specific dest to opkg config"
-            sed -i "/\dest root/a dest sdk $SDK_INSTALL_PATH" $OPKG_CONF
+        if [ -z "$SDK_INSTALL_PATH" ]; then
+            #echo "SDK install to /"
+            echo
+        else
+            if [ `grep -c "sdk" $OPKG_CONF` -eq '0' ]; then
+                #echo "no sdk specific dest, add specific dest to opkg config"
+                sed -i "/\dest root/a dest sdk $SDK_INSTALL_PATH" $OPKG_CONF
+            else
+                echo "Already have sdk specific dest,if you want to choose another path to install sdk, pls run uninstall script firstly."
+                echo
+                exit
+            fi
         fi
     fi
 }
@@ -136,7 +145,6 @@ function install_packages() {
         if [ -z "$SDK_INSTALL_PATH" ]; then
             install_command="opkg install --force-reinstall --force-depends --force-overwrite"
         else
-            check_dest
             install_command="opkg install --force-reinstall --force-depends --force-overwrite -d sdk"
         fi
     fi
@@ -167,6 +175,11 @@ function main() {
     echo
 
     check_permission
+    check_os_type
+
+    if [ $OS_TYPE == "LE" ]; then
+        check_dest
+    fi
 
     if [ -f $PKG_LIST_FILE ]; then
         printf "WARN: $SDK_NAME has installed, "
@@ -188,7 +201,6 @@ function main() {
         fi
     done
 
-    check_os_type
     check_rw_property
     copy_setup
 }
