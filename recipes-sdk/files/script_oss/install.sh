@@ -46,7 +46,11 @@ function check_os_type() {
 function check_rw_property() {
     if [ -z "$SDK_INSTALL_PATH" ]; then
         echo "#########################################################################"
-        echo "# not specify sdk install path, sdk will install to / by default        #"
+
+        if [ $OS_TYPE == "LE" ]; then
+            echo "# not specify sdk install path, sdk will install to / by default        #"
+        fi
+
         echo "#     Checking / if is RW, checking ...                                 #"
         if [ -w "/usr" ]; then
             echo "#     / is RW, SDK will install to /                                    #"
@@ -179,6 +183,12 @@ function main() {
 
     if [ $OS_TYPE == "LE" ]; then
         check_dest
+    else
+        if [ ! -z "$SDK_INSTALL_PATH" ]; then
+            echo "Usage error, please run install.sh without parameter"
+            echo
+            exit
+        fi
     fi
 
     if [ -f $PKG_LIST_FILE ]; then
