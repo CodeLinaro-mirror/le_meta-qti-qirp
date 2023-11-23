@@ -48,7 +48,7 @@ organize_sdk_file () {
         install -d ${SSTATE_IN_DIR}/${SDK_PN}/runtime
         mv ${SSTATE_IN_DIR}/${SDK_PN}*.tar.gz ${SSTATE_IN_DIR}/${SDK_PN}/runtime/
     else
-        bbfatal "No ${SDK_PN} packages generated, will miss base function! Please check it!"
+        bbfatal "No ${SDK_PN} packages generated, Robotics SDK functions will be missed! Please check and retry!"
     fi
 
     # orgnanize sample codes
@@ -56,7 +56,7 @@ organize_sdk_file () {
         install -d ${SSTATE_IN_DIR}/${SDK_PN}/sample-code
         cp -r ${SAMPLES_PATH}/* ${SSTATE_IN_DIR}/${SDK_PN}/sample-code/
     else
-        bbwarn "No Sample codes find in ${SAMPLES_PATH}, Please Note it!"
+        bbwarn "No Sample codes found in ${SAMPLES_PATH}, Please Note it!"
     fi
 
     # orgnanize toolchain
@@ -64,7 +64,7 @@ organize_sdk_file () {
         install -d ${SSTATE_IN_DIR}/${SDK_PN}/toolchain
         cp -r ${TOOLCHAIN_PATH}/* ${SSTATE_IN_DIR}/${SDK_PN}/toolchain/
     else
-        bbwarn "No SDK Toolchain find in ${TOOLCHAIN_PATH}, Please Note it!"
+        bbwarn "No SDK Toolchain found in ${TOOLCHAIN_PATH}, Please Note it!"
     fi
 
     # orgnanize tools
@@ -72,21 +72,21 @@ organize_sdk_file () {
         install -d ${SSTATE_IN_DIR}/${SDK_PN}/tools
         cp -r ${TOOLS_PATH}/* ${SSTATE_IN_DIR}/${SDK_PN}/tools/
     else
-        bbwarn "No Tools find in ${TOOLS_PATH}, Please Note it!"
+        bbwarn "No Tools found in ${TOOLS_PATH}, Please Note it!"
     fi
 
     # orgnanize README docs
     if ls ${README_PATH} >/dev/null 2>&1; then
         cp -r ${README_PATH} ${SSTATE_IN_DIR}/${SDK_PN}/
     else
-        bbwarn "No README docs find in ${README_PATH}, Please Note it!"
+        bbwarn "No README docs found in ${README_PATH}, Please Note it!"
     fi
 
     # orgnanize setup.sh script
     if ls ${SETUP_PATH} >/dev/null 2>&1; then
         cp -r ${SETUP_PATH} ${SSTATE_IN_DIR}/${SDK_PN}/
     else
-        bbwarn "No setup.sh script find in ${SETUP_PATH}, Please Note it!"
+        bbwarn "No setup.sh script found in ${SETUP_PATH}, Please Note it!"
     fi
 
     # organize all files as finial sdk
