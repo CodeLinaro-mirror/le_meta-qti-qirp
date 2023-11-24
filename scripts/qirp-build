@@ -104,6 +104,7 @@ compile_qirp(){
     echo "Generating QIRP SDK to provide toolchain with:"
     echo "    bitbake $QIRP_NAME"
     echo
+    bitbake $QIRP_NAME -c do_cleanall
     bitbake $QIRP_NAME
 
     # Start APIs Check
