@@ -10,7 +10,7 @@ SRC_URI =+ "file://uninstall.sh"
 
 # The path infos of qirp content
 SAMPLES_PATH = "${TOPDIR}/workspace/src/vendor/qcom/opensource/qirp-oss"
-TOOLCHAIN_PATH = "${TOPDIR}/SDK"
+TOOLCHAIN_PATH = "${TOPDIR}/deploy/sdk"
 SETUP_PATH = "${FILE_DIRNAME}/files/setup.sh"
 
 # The name and version of qirp SDK artifact
