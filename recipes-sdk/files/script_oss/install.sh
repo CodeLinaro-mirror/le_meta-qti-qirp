@@ -123,10 +123,6 @@ function check_dest() {
             if [ `grep -c "sdk" $OPKG_CONF` -eq '0' ]; then
                 #echo "no sdk specific dest, add specific dest to opkg config"
                 sed -i "/\dest root/a dest sdk $SDK_INSTALL_PATH" $OPKG_CONF
-            else
-                echo "Already have sdk specific dest,if you want to choose another path to install sdk, pls run uninstall script firstly."
-                echo
-                exit
             fi
         fi
     fi
