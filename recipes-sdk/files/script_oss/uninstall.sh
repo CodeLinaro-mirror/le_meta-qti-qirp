@@ -49,7 +49,7 @@ function rm_extra_config() {
 # check the specific sdk dest on opkg.conf if existed
 function check_install_dest() {
     if [ $OS_TYPE == "LU" ]; then
-        echo "OS_TYPE= $OS_TYPE" 
+        #echo "OS_TYPE= $OS_TYPE"
         echo ""
     else
         if [ `grep -c "sdk" $OPKG_CONF` -eq '0' ]; then

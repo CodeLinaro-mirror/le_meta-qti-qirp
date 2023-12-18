@@ -46,7 +46,11 @@ function check_os_type() {
 function check_rw_property() {
     if [ -z "$SDK_INSTALL_PATH" ]; then
         echo "#########################################################################"
-        echo "# not specify sdk install path, sdk will install to / by default        #"
+
+        if [ $OS_TYPE == "LE" ]; then
+            echo "# not specify sdk install path, sdk will install to / by default        #"
+        fi
+
         echo "#     Checking / if is RW, checking ...                                 #"
         if [ -w "/usr" ]; then
             echo "#     / is RW, SDK will install to /                                    #"
@@ -112,9 +116,14 @@ function check_dest() {
         echo
     else
         #echo "use opkg tools to install packages"
-        if [ `grep -c "sdk" $OPKG_CONF` -eq '0' ]; then
-            #echo "no sdk specific dest, add specific dest to opkg config"
-            sed -i "/\dest root/a dest sdk $SDK_INSTALL_PATH" $OPKG_CONF
+        if [ -z "$SDK_INSTALL_PATH" ]; then
+            #echo "SDK install to /"
+            echo
+        else
+            if [ `grep -c "sdk" $OPKG_CONF` -eq '0' ]; then
+                #echo "no sdk specific dest, add specific dest to opkg config"
+                sed -i "/\dest root/a dest sdk $SDK_INSTALL_PATH" $OPKG_CONF
+            fi
         fi
     fi
 }
@@ -136,7 +145,6 @@ function install_packages() {
         if [ -z "$SDK_INSTALL_PATH" ]; then
             install_command="opkg install --force-reinstall --force-depends --force-overwrite"
         else
-            check_dest
             install_command="opkg install --force-reinstall --force-depends --force-overwrite -d sdk"
         fi
     fi
@@ -167,6 +175,17 @@ function main() {
     echo
 
     check_permission
+    check_os_type
+
+    if [ $OS_TYPE == "LE" ]; then
+        check_dest
+    else
+        if [ ! -z "$SDK_INSTALL_PATH" ]; then
+            echo "Usage error, please run install.sh without parameter"
+            echo
+            exit
+        fi
+    fi
 
     if [ -f $PKG_LIST_FILE ]; then
         printf "WARN: $SDK_NAME has installed, "
@@ -188,7 +207,6 @@ function main() {
         fi
     done
 
-    check_os_type
     check_rw_property
     copy_setup
 }
