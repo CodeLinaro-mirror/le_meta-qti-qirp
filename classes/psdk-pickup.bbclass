@@ -1,3 +1,6 @@
+# Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+
 python do_install () {
     import os
     import json
@@ -93,7 +96,7 @@ python do_install () {
     pickup_files(configfile_oss, sysrootdir, outputdir, fileslist)
 
     # move files_list to data dir
-    fileslist_path = outputdir + "/data/"
+    fileslist_path = outputdir + "/opt/qcom/qirp-sdk/data/"
     mv_cmd = "mkdir -p %s && mv %s %s" %(fileslist_path, outputdir + fileslist, fileslist_path)
     bb.note(mv_cmd)
     subprocess.call(mv_cmd,shell=True)

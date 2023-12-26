@@ -5,8 +5,8 @@
 
 SDK_NAME="QIRP_SDK"
 
-FOUND_PKGS=()
-PKG_LIST_DIR="/data/sdk"
+FOUND_PKGS=""
+PKG_LIST_DIR="/opt/qcom/qirp-sdk/data/"
 PKG_LIST_FILE="$PKG_LIST_DIR/$SDK_NAME.list"
 
 ALL_PKGS="\
@@ -80,7 +80,9 @@ function main() {
 
     scan_packages
     for pkg in $ALL_PKGS; do
-        if [[ "$FOUND_PKGS" != *"$pkg"_* ]]; then
+        if echo "$FOUND_PKGS" | grep -q "$pkg"; then
+            echo "NOTE: found package: '$pkg'"
+        else
             echo "ERROR: not found package: '$pkg'"
             exit 1
         fi

@@ -1,6 +1,9 @@
+# Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+
 PACKAGES = "${PN}"
 FILES:${PN} = "/${SDK_PN}/"
-DEPENDS:remove += "${BASEDEPENDS}"
+DEPENDS:remove = "${BASEDEPENDS}"
 
 # We only need the packaging tasks - disable the rest
 do_configure[noexec] = "1"

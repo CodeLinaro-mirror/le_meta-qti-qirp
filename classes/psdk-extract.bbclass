@@ -1,3 +1,6 @@
+# Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+
 PATH:prepend = "/usr/bin:"
 
 python do_fetch_extra () {
