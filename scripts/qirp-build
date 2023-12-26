@@ -10,7 +10,7 @@ SAMPLE_DIR="sample-code"
 DEPLOY_DIR="tmp-glibc/deploy/artifacts"
 
 # API check is enabled by default
-APICHECK_ENABLED=0
+APICHECK_ENABLED=1
 package_list=()
 
 ERROR(){
