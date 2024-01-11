@@ -7,6 +7,8 @@ inherit psdk-base psdk-package psdk-pickup psdk-sample
 SRC_URI = "file://${@d.getVar('CONFIG_SELECT')}"
 SRC_URI =+ "file://install.sh"
 SRC_URI =+ "file://uninstall.sh"
+SRC_URI =+ "file://qirp-setup.sh"
+SRC_URI =+ "file://qirp-upgrade.sh"
 
 # The path infos of qirp content
 SAMPLES_PATH = "${QIRP_TOP_DIR}/../sources/robotics/qirp-oss/Product_SDK_Samples"

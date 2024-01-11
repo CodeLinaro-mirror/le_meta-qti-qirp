@@ -38,6 +38,8 @@ do_generate_product_sdk () {
         mkdir -p ${TMP_SSTATE_IN_DIR}/${SDK_PN}/
     fi
     cp -r ${WORKDIR}/*install.sh ${TMP_SSTATE_IN_DIR}/${SDK_PN}/
+    cp -r ${WORKDIR}/qirp-setup.sh ${TMP_SSTATE_IN_DIR}/${SDK_PN}/
+    cp -r ${WORKDIR}/qirp-upgrade.sh ${TMP_SSTATE_IN_DIR}/${SDK_PN}/
     cp ${DEPLOY_DIR}/${IMAGE_PKGTYPE}/${PACKAGE_ARCH}/${PN}_*.${IMAGE_PKGTYPE} ${TMP_SSTATE_IN_DIR}/${SDK_PN}/
     cd ${TMP_SSTATE_IN_DIR}
     tar -zcf ${SSTATE_IN_DIR}/${SDK_PN}.tar.gz ./${SDK_PN}/*
