@@ -5,7 +5,7 @@ LICENSE = "BSD-3-Clause-Clear"
 
 # the information of function sdk package(s)
 CONFIGFILE = "${@d.getVar('CONFIG_SELECT')}"
-SDKSPATH = "${DEPLOY_DIR}/artifacts/qirf_sdk_*.tar.gz"
+SDKSPATH = "${DEPLOY_DIR}/artifacts/qirf-sdk_*.tar.gz"
 
 FILES_SKIP = "${D}/${PN}/packages_oss \
               ${D}/${PN}/pathplan \
