@@ -5,5 +5,9 @@ LICENSE = "BSD-3-clause-clear"
 
 # the information of function sdk package(s)
 CONFIGFILE = "${@d.getVar('CONFIG_SELECT')}"
-SDKSPATH = "${QIRP_TOP_DIR}/function_sdk/qim_sdk/packages.zip"
+SDKSPATH = "${QIRP_TOP_DIR}/function-sdk/qim-sdk/packages.zip"
 
+# skip unnecessary ipk/deb packages
+PKGS_SKIP = "qnn \
+             qnn-dev \
+            "
