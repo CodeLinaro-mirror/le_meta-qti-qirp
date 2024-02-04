@@ -43,7 +43,7 @@ function main() {
         $uninstall_command $PKG_FILE
     done
 
-    rm -rf $PKG_LIST_FILE
+    rm -rf /opt/qcom/qirp-sdk
 }
 
 main "$@"
