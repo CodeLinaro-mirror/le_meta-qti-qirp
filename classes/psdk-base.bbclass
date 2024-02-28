@@ -4,6 +4,7 @@
 PACKAGES = "${PN}"
 FILES:${PN} = "/${SDK_PN}/"
 DEPENDS:remove = "${BASEDEPENDS}"
+DEPENDS += "binutils-cross-aarch64"
 
 # We only need the packaging tasks - disable the rest
 do_configure[noexec] = "1"

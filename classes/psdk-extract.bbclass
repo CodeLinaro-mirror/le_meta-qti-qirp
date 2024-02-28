@@ -83,7 +83,7 @@ python do_fetch_extra () {
                 bb.note("SDK hash matches with the info in config file")
                 return
 
-        if sdk_version == config_sdk_version and sdk_hashsum == config_sdk_hashsum:
+        if config_sdk_version in sdk_version and sdk_hashsum == config_sdk_hashsum:
             bb.note("SDK version & hash matches with the info in config file")
             return
         else:
