@@ -3,7 +3,10 @@
 
 #!/bin/bash
 
-export SDK_TOP_DIR=$PWD
+THIS_SCRIPT=$(readlink -f ${BASH_SOURCE[0]})
+scriptdir="$(dirname "${THIS_SCRIPT}")"
+export SDK_TOP_DIR=$scriptdir
+cd $SDK_TOP_DIR
 
 #create toolchain dir
 if [ ! -d "$SDK_TOP_DIR/toolchain/install_dir" ];then
@@ -12,7 +15,7 @@ if [ ! -d "$SDK_TOP_DIR/toolchain/install_dir" ];then
   for file in $search_dir/*.sh; do
     echo $file
       mkdir toolchain/install_dir
-      ./"$file" -d $PWD/toolchain/install_dir -y
+      ./"$file" -d $SDK_TOP_DIR/toolchain/install_dir -y
   done
 
   export search_dir=$SDK_TOP_DIR/toolchain/install_dir/environment*linux
@@ -67,5 +70,3 @@ else
   fi
   echo "setup qirp sysroot done!"
 fi
-
-
