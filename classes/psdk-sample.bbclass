@@ -4,10 +4,12 @@
 def check_and_sync_sample_codes(d):
     samples_path = d.getVar('SAMPLES_PATH')
     sample_code_link = d.getVar('SAMPLE_CODE_LINK')
-    if samples_path and os.path.exists(samples_path):
-        bb.note("Get samples from local path")
-        pass
-    elif sample_code_link:
+    path_list = samples_path.split(" ")
+    for path in path_list:
+        if os.path.exists(path) and os.listdir(path) :
+            bb.note("Get samples from SAMPLES_PATH")
+            return d.getVar('SAMPLES_PATH')                
+    if sample_code_link:
         bb.note("Get samples from remote link")
         return "sync_sample_codes"
     else :
@@ -15,6 +17,7 @@ def check_and_sync_sample_codes(d):
         pass
 
 do_install[postfuncs] += "${@check_and_sync_sample_codes(d)}"
+
 
 sync_sample_codes() {
     
