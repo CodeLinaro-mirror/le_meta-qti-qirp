@@ -33,8 +33,9 @@ if [ ! -d "$SDK_TOP_DIR/toolchain/install_dir" ];then
     echo $file
     if [ -d "$file" ]; then
       cd $file
-      ar -x qirp-*
-      xz -d data.tar.xz && tar -xf data.tar -C $SDKTARGETSYSROOT
+      ar -x qirp-*.ipk
+      xz -d data.tar.xz && tar -xf data.tar
+      cp -rf opt/qcom/qirp-sdk/* $SDK_TOP_DIR/toolchain/install_dir/sysroots/armv8-2a-qcom-linux/
       cd ../
     fi
   done
