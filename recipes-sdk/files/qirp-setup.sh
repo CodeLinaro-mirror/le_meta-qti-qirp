@@ -5,6 +5,6 @@
 
 SDK_NAME="QIRP_SDK"
 
-export PATH=/opt/qcom/qirf-sdk/usr/bin:${PATH}
-export LD_LIBRARY_PATH=/opt/qcom/qirf-sdk/usr/lib:${LD_LIBRARY_PATH}
-export AMENT_PREFIX_PATH=/opt/qcom/qirf-sdk/usr:${AMENT_PREFIX_PATH}
+export PATH=/opt/qcom/qirp-sdk/usr/bin:${PATH}
+export LD_LIBRARY_PATH=/opt/qcom/qirp-sdk/usr/lib:${LD_LIBRARY_PATH}
+export AMENT_PREFIX_PATH=/opt/qcom/qirp-sdk/usr:${AMENT_PREFIX_PATH}
