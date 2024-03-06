@@ -19,9 +19,7 @@ SETUP_PATH = "${FILE_DIRNAME}/files/setup.sh"
 SDK_PN = "qirp-sdk"
 PV = "2.0.0"
 
-# This recipe is an example to fetch QIRF sample apps
-# DEPENDS += "robotics-sample"
-
 # The functionality of qirp SDK
-DEPENDS += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qti-robotics', "", d)}"
+DEPENDS += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qti-qirf', "", d)}"
 DEPENDS += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qti-qnn', "", d)}"
+DEPENDS += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qti-qim-product-sdk', "", d)}"

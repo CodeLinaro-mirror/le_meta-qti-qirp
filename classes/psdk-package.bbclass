@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: BSD-3-Clause-Clear
 
 SSTATETASKS += "do_generate_product_sdk "
-SSTATE_OUT_DIR = "${DEPLOY_DIR}/artifacts/"
+SSTATE_OUT_DIR = "${DEPLOY_DIR}/qirpsdk_artifacts/"
 SSTATE_IN_DIR = "${QIRP_TOP_DIR}/${SDK_PN}"
 TMP_SSTATE_IN_DIR = "${QIRP_TOP_DIR}/${SDK_PN}_tmp"
 SAMPLES_PATH ?= "NULL"
@@ -30,6 +30,7 @@ do_generate_product_sdk[sstate-outputdirs] = "${SSTATE_OUT_DIR}"
 do_generate_product_sdk[dirs] = "${SSTATE_IN_DIR} ${SSTATE_OUT_DIR} ${TMP_SSTATE_IN_DIR}"
 do_generate_product_sdk[cleandirs] = "${SSTATE_IN_DIR} ${SSTATE_OUT_DIR} ${TMP_SSTATE_IN_DIR}"
 do_generate_product_sdk[stamp-extra-info] = "${MACHINE_ARCH}"
+do_generate_product_sdk[nostamp] = "1"
 
 # Add a task to generate product sdk
 do_generate_product_sdk () {
