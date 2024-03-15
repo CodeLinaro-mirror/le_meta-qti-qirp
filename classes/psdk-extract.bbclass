@@ -242,10 +242,13 @@ python do_install() {
                 data_dir = os.path.join(dirpath, "data")
                 data_dir += "/*"
                 data_dir_list += data_dir + " "
-        if data_dir_list:
-            copy_cmd = "cp -r %s %s" %(data_dir_list,d.getVar("D") + "/" + d.getVar("PN"))
-            bb.note(copy_cmd)
-            subprocess.call(copy_cmd,shell=True)
+        data_dirs = data_dir_list.split()
+        for data_dir in data_dirs:
+            base_dir = data_dir.rstrip('/*')
+            if os.path.exists(base_dir) and os.listdir(base_dir):
+                copy_cmd = "cp -r %s %s" %(data_dir,d.getVar("D") + "/" + d.getVar("PN"))
+                bb.note(copy_cmd)
+                subprocess.call(copy_cmd,shell=True)
         else:
             bb.note("do_install: There has no data dir after unpacked")
 
