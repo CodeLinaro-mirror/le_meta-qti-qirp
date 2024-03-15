@@ -8,7 +8,6 @@ def check_and_sync_sample_codes(d):
     for path in path_list:
         if os.path.exists(path) and os.listdir(path) :
             bb.note("Get samples from SAMPLES_PATH")
-            return d.getVar('SAMPLES_PATH')                
     if sample_code_link:
         bb.note("Get samples from remote link")
         return "sync_sample_codes"
