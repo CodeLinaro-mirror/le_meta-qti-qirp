@@ -6,7 +6,7 @@
 SDK_NAME="QIRP_SDK"
 
 REMOVE_PKGS=()
-PKG_LIST_FILE="/data/sdk/$SDK_NAME.list"
+PKG_LIST_FILE="/opt/qcom/qirp-sdk/data/$SDK_NAME.list"
 
 # check permission for execute this script
 function check_permission() {
@@ -43,7 +43,7 @@ function main() {
         $uninstall_command $PKG_FILE
     done
 
-    rm -rf $PKG_LIST_FILE
+    rm -rf /opt/qcom/qirp-sdk
 }
 
 main "$@"

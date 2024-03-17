@@ -2,7 +2,7 @@
     "function_sdks": [
         {
             "name": "qti-robotics",
-            "description":"QIRF SDK OSS part",
+            "description":"QIRF SDK",
             "version": "latest",
             "hashsum": "latest",
             "path": "",
@@ -13,7 +13,7 @@
             },
             "pickup_files": [
                 {
-                    "to": "/",
+                    "to": "/opt/qcom/qirp-sdk/",
                     "from": [
                         "qti-robotics/*"
                     ],
@@ -34,11 +34,67 @@
             },
             "pickup_files": [
                 {
-                    "to": "/",
+                    "to": "/opt/qcom/qirp-sdk/",
                     "from": [
                         "qti-qim/*"
                     ],
                     "tag": "all files"
+                }
+            ]
+        },
+        {
+            "name": "qti-qnn",
+            "description":"QNN SDK",
+            "version": "2.17.0",
+            "hashsum": "5922986648e08a880a47d16c2fe41a45",
+            "path": "",
+            "download": {
+                "downloadable": false,
+                "suite_id": 0,
+                "release_id": 0
+            },
+            "pickup_files": [
+                {
+                    "to": "/opt/qcom/qirp-sdk/include/",
+                    "from": [
+                        "qti-qnn/include/*"
+                    ],
+                    "tag": "QNN header files"
+                },
+                {
+                    "to": "/opt/qcom/qirp-sdk/bin/",
+                    "from": [
+                        "qti-qnn/bin/*"
+                    ],
+                    "tag": "QNN binaries"
+                },
+                {
+                    "to": "/opt/qcom/qirp-sdk/lib/x86_64-linux-clang/",
+                    "from": [
+                        "qti-qnn/lib/x86_64-linux-clang/*"
+                    ],
+                    "tag": "QNN HOST libraries"
+                },
+                {
+                    "to": "/opt/qcom/qirp-sdk/lib/aarch64-oe-linux-gcc11.2/",
+                    "from": [
+                        "qti-qnn/lib/aarch64-oe-linux-gcc11.2/*"
+                    ],
+                    "tag": "QNN target libraries"
+                },
+                {
+                    "to": "/opt/qcom/qirp-sdk/lib/python/qti/",
+                    "from": [
+                        "qti-qnn/lib/python/qti/*"
+                    ],
+                    "tag": "QNN python module"
+                },
+                {
+                    "to": "/opt/qcom/qirp-sdk/share/",
+                    "from": [
+                        "qti-qnn/share/*"
+                    ],
+                    "tag": "QNN share files"
                 }
             ]
         }

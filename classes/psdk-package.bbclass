@@ -1,3 +1,6 @@
+# Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+
 SSTATETASKS += "do_generate_product_sdk "
 SSTATE_OUT_DIR = "${DEPLOY_DIR}/artifacts/"
 SSTATE_IN_DIR = "${QIRP_TOP_DIR}/${SDK_PN}"
@@ -35,6 +38,8 @@ do_generate_product_sdk () {
         mkdir -p ${TMP_SSTATE_IN_DIR}/${SDK_PN}/
     fi
     cp -r ${WORKDIR}/*install.sh ${TMP_SSTATE_IN_DIR}/${SDK_PN}/
+    cp -r ${WORKDIR}/qirp-setup.sh ${TMP_SSTATE_IN_DIR}/${SDK_PN}/
+    cp -r ${WORKDIR}/qirp-upgrade.sh ${TMP_SSTATE_IN_DIR}/${SDK_PN}/
     cp ${DEPLOY_DIR}/${IMAGE_PKGTYPE}/${PACKAGE_ARCH}/${PN}_*.${IMAGE_PKGTYPE} ${TMP_SSTATE_IN_DIR}/${SDK_PN}/
     cd ${TMP_SSTATE_IN_DIR}
     tar -zcf ${SSTATE_IN_DIR}/${SDK_PN}.tar.gz ./${SDK_PN}/*
@@ -56,7 +61,7 @@ organize_sdk_file () {
         install -d ${SSTATE_IN_DIR}/${SDK_PN}/sample-code
         cp -r ${SAMPLES_PATH}/* ${SSTATE_IN_DIR}/${SDK_PN}/sample-code/
     else
-        bbfatal "No Sample codes found in ${SAMPLES_PATH}, Please Note it!"
+        bbwarn "No Sample codes found in ${SAMPLES_PATH}, Please Note it!"
     fi
 
     # orgnanize robotics sample codes

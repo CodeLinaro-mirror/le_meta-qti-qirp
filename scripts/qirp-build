@@ -6,9 +6,13 @@
 
 IMAGE_NAME="qcom-robotics-console-image"
 QIRP_NAME="qirp-sdk"
+SAMPLE_DIR="sample-code"
+DEPLOY_DIR="tmp-glibc/deploy/artifacts"
+FUNCTION_SDK="qirf-sdk"
 
-# API check is enabled by default
-APICHECK_ENABLED=0
+# API check is disabled by default
+APICHECK_ENABLED=1
+package_list=()
 
 ERROR(){
     local message="$1"
@@ -24,31 +28,16 @@ USAGE() {
     exit 1
 }
 
-start_apicheck() {
-    echo "Unpacking QIRP SDK..."
-    if ! ls $(pwd)/tmp-glibc/deploy/artifacts/$QIRP_NAME*.tar.gz &> /dev/null; then
-        echo "    There are no QIRP SDK in $(pwd)/tmp-glibc/deploy/artifacts/"
-        exit 1
-    else
-        cd $(pwd)/tmp-glibc/deploy/artifacts
-        tar -zvxf $QIRP_NAME*.tar.gz && cd ./$QIRP_NAME || exit 1
-    fi
+api_check() {
+    # ros environment Host setup
+    source /opt/ros/foxy/setup.sh
 
-    echo "Extracting Toolchain..."
-    ./setup.sh || exit 1
-
-    echo "Compile Samples, and check APIs..."
-    list=()
-    for package_xml in $(find ./sample-code -name "package.xml"); do
-        package_dir=$(dirname $package_xml)
-        list+=("$package_dir")
-    done
-
-    for dir in "${list[@]}"; do
+    for dir in "${package_list[@]}"; do
         cd $dir || exit 1
-        colcon build
+        # BUILD_TESTS_ONLY=ON, build test case only
+        colcon build --cmake-args -DBUILD_TESTS_ONLY=ON
         if [ $? -ne 0 ]; then
-            echo "Error building in $dir. Exiting."
+            echo "Error building test code in $dir. Exiting."
             exit 1
         fi
         colcon test --event-handler=console_direct+
@@ -56,8 +45,54 @@ start_apicheck() {
             echo "Error testing in $dir. Exiting."
             exit 1
         fi
-        cd ..
+        # clean the build cache
+        rm -rf ./install ./log ./build && cd ..
     done
+}
+
+compilation_check() {
+    echo "Extracting Toolchain..."
+    ./setup.sh
+    if [ $? -ne 0 ]; then
+        echo "Error Setting up Toolchain. Exiting."
+        exit 1
+    fi
+
+    for dir in "${package_list[@]}"; do
+        cd $dir || exit 1
+        colcon build
+        if [ $? -ne 0 ]; then
+            echo "Error building project in $dir. Exiting."
+            exit 1
+        fi
+        # clean the build cache
+        rm -rf ./install ./log ./build && cd ..
+    done
+}
+
+start_sanity_check() {
+    echo "Unpacking QIRP SDK..."
+    if ! ls $(pwd)/$DEPLOY_DIR/$QIRP_NAME/*.tar.gz &> /dev/null; then
+        echo "    There are no QIRP SDK in $(pwd)/$DEPLOY_DIR/"
+        exit 1
+    else
+        cd $(pwd)/$DEPLOY_DIR
+        rm -rf ./$QIRP_NAME && tar -zvxf $QIRP_NAME*.tar.gz && cd ./$QIRP_NAME || exit 1
+    fi
+
+    echo "Compile Samples Test, and check APIs..."
+    for package_xml in $(find ./$SAMPLE_DIR -name "package.xml"); do
+        package_dir=$(dirname $package_xml)
+        package_list+=("$package_dir")
+    done
+
+    # Test case just run in X86 to test api compatibility,
+    # so it should be compiledin X86 environment
+    # api_check just only compiles test case
+    api_check
+
+    # Whole project will be compiled in SDK toolchain
+    compilation_check
 }
 
 check_dependencies() {
@@ -86,26 +121,27 @@ check_dependencies() {
 }
 
 compile_qirp(){
+    # Generate image and function sdk
+    bitbake $IMAGE_NAME || exit 1
+    bitbake $FUNCTION_SDK || exit 1
+
     # Generate standard SDK to provide toolchain...
     if ls $(pwd)/tmp-glibc/deploy/sdk/*toolchain*.sh &> /dev/null; then
-        echo "Standard SDK has been ready, skip generate"
-        echo
-    elif ls $(pwd)/../SDK/*toolchain*.sh &> /dev/null; then
         echo "Standard SDK has been ready, skip generation"
         echo
     else
         echo "Generating standard SDK to provide toolchain with:"
         echo "    bitbake $IMAGE_NAME -c populate_sdk"
         echo
-        bitbake $IMAGE_NAME -c populate_sdk
+        bitbake $IMAGE_NAME -c populate_sdk || exit 1
     fi
 
     # Generate QIRP SDK...
-    echo "Generating QIRP SDK to provide toolchain with:"
+    echo "Generating QIRP SDK with:"
     echo "    bitbake $QIRP_NAME"
     echo
     bitbake $QIRP_NAME -c do_cleanall
-    bitbake $QIRP_NAME
+    bitbake $QIRP_NAME || exit 1
 
     # Start APIs Check
     if [ $APICHECK_ENABLED -eq 1 ]; then
