@@ -38,10 +38,12 @@ if [ ! -d "$SDK_TOP_DIR/toolchain/install_dir" ];then
       cd $file
       ar -x qirp-*.ipk
       xz -d data.tar.xz && tar -xf data.tar
-      cp -rf opt/qcom/qirp-sdk/* $SDK_TOP_DIR/toolchain/install_dir/sysroots/armv8-2a-qcom-linux/
       cd ../
     fi
   done
+  cd $SDK_TOP_DIR/runtime/qirp-sdk
+  rsync -av opt/qcom/qirp-sdk/ $SDK_TOP_DIR/toolchain/install_dir/sysroots/armv8-2a-qcom-linux/
+  rm opt control.tar.gz data.tar debian-binary -rf
 cd $SDK_TOP_DIR
 fi
 
