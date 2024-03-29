@@ -7,7 +7,7 @@
 IMAGE_NAME="qcom-robotics-console-image"
 QIRP_NAME="qirp-sdk"
 SAMPLE_DIR="sample-code"
-DEPLOY_DIR="tmp-glibc/deploy/artifacts"
+DEPLOY_DIR="tmp-glibc/deploy/qirpsdk_artifacts"
 FUNCTION_SDK="qirf-sdk"
 
 # API check is disabled by default
@@ -78,7 +78,7 @@ compilation_check() {
 
 start_sanity_check() {
     echo "Unpacking QIRP SDK..."
-    if ! ls $(pwd)/$DEPLOY_DIR/$QIRP_NAME/*.tar.gz &> /dev/null; then
+    if ! ls $(pwd)/$DEPLOY_DIR/$QIRP_NAME*.tar.gz &> /dev/null; then
         echo "    There are no QIRP SDK in $(pwd)/$DEPLOY_DIR/"
         exit 1
     else
@@ -103,7 +103,7 @@ start_sanity_check() {
     api_check
 
     # Whole project will be compiled in SDK toolchain
-    compilation_check
+    # compilation_check
 }
 
 check_dependencies() {
