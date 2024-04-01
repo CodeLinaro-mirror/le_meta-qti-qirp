@@ -58,9 +58,9 @@ organize_sdk_file () {
     fi
 
     # orgnanize QIRP sample codes
-    if ls ${SAMPLES_PATH}/* >/dev/null 2>&1; then
+    if ls ${SAMPLES_PATH} >/dev/null 2>&1; then
         install -d ${SSTATE_IN_DIR}/${SDK_PN}/sample-code
-        cp -r ${SAMPLES_PATH}/* ${SSTATE_IN_DIR}/${SDK_PN}/sample-code/
+        cp -r ${SAMPLES_PATH} ${SSTATE_IN_DIR}/${SDK_PN}/sample-code/
     else
         bbwarn "No Sample codes found in ${SAMPLES_PATH}, Please Note it!"
     fi
