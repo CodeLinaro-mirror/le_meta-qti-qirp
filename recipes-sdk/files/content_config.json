@@ -65,6 +65,13 @@
                     "tag": "QNN target libraries"
                 },
                 {
+                    "to": "/opt/qcom/qirp-sdk/lib/hexagon-v68/unsigned/",
+                    "from": [
+                        "qti-qnn/lib/hexagon-v68/unsigned/*"
+                    ],
+                    "tag": "QNN target libraries"
+                },
+                {
                     "to": "/opt/qcom/qirp-sdk/lib/python/qti/",
                     "from": [
                         "qti-qnn/lib/python/qti/*"
