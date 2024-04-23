@@ -24,7 +24,6 @@ DEPENDS += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qti-qirf', "", d)}"
 DEPENDS += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qti-qnn', "", d)}"
 DEPENDS += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qti-qim-product-sdk', "", d)}"
 
-RDEPENDS:${PN} = "qirf-sdk"
-
 # The runtime dependency for qirp sdk sample
+RDEPENDS:${PN} = "qirf-sdk"
 RDEPENDS:${PN} += "libgpiod libgpiod-dev"
