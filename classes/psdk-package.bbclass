@@ -110,20 +110,3 @@ organize_sdk_file () {
 python do_generate_product_sdk_setscene() {
     sstate_setscene(d)
 }
-
-
-pkg_postinst:${PN}() {
-    SETUP_SRC_PATH="/opt/qcom/qirp-sdk/"
-    SETUP_DEST_PATH="/etc/profile.d"
-    SETUP_SCRIPT_FILE="qirp-setup.sh"
-
-    if [ ! -f "$SETUP_DEST_PATH/$SETUP_SCRIPT_FILE" ]; then
-        if [ -f "$SETUP_SRC_PATH/$SETUP_SCRIPT_FILE" ]; then
-            cp $SETUP_SRC_PATH/$SETUP_SCRIPT_FILE $SETUP_DEST_PATH/
-        else
-            echo "$SETUP_SCRIPT_FILE not existed on sdk tar $SETUP_SRC_PATH,please check"
-            echo
-        fi
-    fi
-}
-

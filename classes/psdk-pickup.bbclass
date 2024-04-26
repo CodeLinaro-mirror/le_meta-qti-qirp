@@ -103,7 +103,7 @@ python do_install () {
 
     # move setup script to etc dir
     SETUP_SRC_PATH="/opt/qcom/qirp-sdk/"
-    SETUP_DEST_PATH="/etc/profile.d/"
+    SETUP_DEST_PATH="/opt/qcom/qirp-sdk/"
     SETUP_SCRIPT_FILE="qirp-setup.sh"
     cp_cmd = "mkdir -p %s && cp %s %s" %(outputdir + SETUP_DEST_PATH, d.getVar('WORKDIR') + "/" + SETUP_SCRIPT_FILE, outputdir + SETUP_DEST_PATH)
     bb.note(cp_cmd)
