@@ -109,11 +109,11 @@ start_sanity_check() {
 check_dependencies() {
     echo "Checking HOST Dependencies..."
 
-    if ! dpkg -l | grep ros-foxy-desktop &> /dev/null; then
-        echo "    ros-foxy-desktop is not installed. Please install"
+    if ! dpkg -l | grep -E 'ros-(foxy|humble)-desktop' &> /dev/null; then
+        echo "    ros desktop is not installed. Please install"
         exit 1
     else
-        echo "    ros-foxy-desktop is installed"
+        echo "    ros desktop is installed"
     fi
 
     if ! dpkg -l | grep python3-colcon-common-extensions &> /dev/null; then
