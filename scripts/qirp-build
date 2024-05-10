@@ -7,8 +7,10 @@
 IMAGE_NAME="qcom-robotics-console-image"
 QIRP_NAME="qirp-sdk"
 SAMPLE_DIR="sample-code"
+TOPDIR="$(pwd)/../"
 DEPLOY_DIR="tmp-glibc/deploy/qirpsdk_artifacts"
 FUNCTION_SDK="qirf-sdk"
+QIRF_PROP_API_SCRIPT="layers/meta-qti-robotics-prop/scripts/qirf_prop_api_check.sh"
 
 # API check is disabled by default
 APICHECK_ENABLED=1
@@ -36,7 +38,15 @@ USAGE() {
 
 api_check() {
     # ros environment Host setup
-    source /opt/ros/foxy/setup.sh
+    if [ -d "/opt/ros/foxy" ]; then
+        echo "ROS Foxy detected."
+        source /opt/ros/foxy/setup.sh
+    elif [ -d "/opt/ros/humble" ]; then
+        echo "ROS Humble detected."
+        source /opt/ros/humble/setup.sh
+    else
+        echo "No supported ROS version detected."
+    fi
 
     for dir in "${package_list[@]}"; do
         cd $dir || exit 1
@@ -101,6 +111,7 @@ start_sanity_check() {
     # so it should be compiledin X86 environment
     # api_check just only compiles test case
     api_check
+    source ${TOPDIR}/${QIRF_PROP_API_SCRIPT}
 
     # Whole project will be compiled in SDK toolchain
     # compilation_check
