@@ -87,5 +87,42 @@
                 }
             ]
         }
-    ]
+    ],
+    "samples": [
+        {
+            "name": "qirp_nodes",
+            "oss_channel": "true",
+            "from_uri": "",
+            "from_local": "robotics/qirp-oss/",
+            "to": "sample-code/"
+        },
+        {
+            "name": "auto-explore",
+            "oss_channel": "false",
+            "from_uri": "",
+            "from_local": "robotics/robotics-prop/",
+            "to": "sample-code/qirp_nodes/navigation_nodes/"
+        },
+        {
+            "name": "vio",
+            "oss_channel": "false",
+            "from_uri": "",
+            "from_local": "robotics/robotics-prop/",
+            "to": "sample-code/qirp_nodes/navigation_nodes/"
+        },
+        {
+            "name": "followme",
+            "oss_channel": "false",
+            "from_uri": "",
+            "from_local": "robotics/robotsdk/",
+            "to": "sample-code/qirp_nodes/navigation_nodes/"
+        },
+        {
+            "name": "vslam",
+            "oss_channel": "false",
+            "from_uri": "",
+            "from_local": "robotics/robotics-prop/",
+            "to": "sample-code/qirp_nodes/navigation_nodes/"
+        }
+      ]
 }

@@ -50,8 +50,8 @@ api_check() {
 
     for dir in "${package_list[@]}"; do
         cd $dir || exit 1
-        # BUILD_TESTS_ONLY=ON, build test case only
-        colcon build --cmake-args -DBUILD_TESTS_ONLY=ON
+        # BUILD_TESTING=ON, build test case only
+        colcon build --cmake-args -DBUILD_TESTING=ON
         if [ $? -ne 0 ]; then
             echo "Error building test code in $dir. Exiting."
             exit 1
