@@ -85,7 +85,10 @@ organize_sdk_file () {
             git clone -b $branch $repo $from_local
         fi
 
-        cp -r $from_local$name $to
+        if [ -d "$from_local$name" ]; then
+            cp -r $from_local$name $to
+        fi
+
     done
 
     # orgnanize toolchain
