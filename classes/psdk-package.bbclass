@@ -32,6 +32,7 @@ do_generate_product_sdk[dirs] = "${SSTATE_IN_DIR} ${SSTATE_OUT_DIR} ${TMP_SSTATE
 do_generate_product_sdk[cleandirs] = "${SSTATE_IN_DIR} ${SSTATE_OUT_DIR} ${TMP_SSTATE_IN_DIR}"
 do_generate_product_sdk[stamp-extra-info] = "${MACHINE_ARCH}"
 do_generate_product_sdk[nostamp] = "1"
+do_generate_product_sdk[network] = "1"
 
 # Add a task to generate product sdk
 do_generate_product_sdk () {
