@@ -33,13 +33,13 @@
         {
             "name": "qti-qnn",
             "description":"QNN SDK",
-            "version": "2.19.0",
-            "hashsum": "41cceff03fc2539f7d2a6eb556f775b3",
+            "version": "v2.22.0.240425",
+            "hashsum": "2840b0df120ca9a26ad7bddfeeeece75",
             "pickup_files": [
                 {
                     "to": "/opt/qcom/qirp-sdk/include/",
                     "from": [
-                        "qti-qnn/include/*"
+                        "qti-qnn/include/QNN/*"
                     ],
                     "tag": "QNN header files"
                 },
