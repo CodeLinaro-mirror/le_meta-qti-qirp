@@ -145,7 +145,6 @@ check_dependencies() {
 compile_qirp(){
     # Generate image and function sdk
     bitbake $IMAGE_NAME || exit 1
-    bitbake $FUNCTION_SDK || exit 1
 
     # Generate standard SDK to provide toolchain...
     if ls $(pwd)/tmp-glibc/deploy/sdk/*toolchain*.sh &> /dev/null; then
@@ -162,7 +161,6 @@ compile_qirp(){
     echo "Generating QIRP SDK with:"
     echo "    bitbake $QIRP_NAME"
     echo
-    bitbake $QIRP_NAME -c do_cleanall
     bitbake $QIRP_NAME || exit 1
 
     # Start APIs Check
