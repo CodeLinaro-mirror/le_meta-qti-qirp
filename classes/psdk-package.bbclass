@@ -1,4 +1,4 @@
-# Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+# Copyright (c) 2023-2024 Qualcomm Innovation Center, Inc. All rights reserved.
 # SPDX-License-Identifier: BSD-3-Clause-Clear
 
 SSTATETASKS += "do_generate_product_sdk "
@@ -10,7 +10,6 @@ TOOLCHAIN_PATH ?= "NULL"
 TOOLS_PATH ?= "NULL"
 README_PATH ?= "NULL"
 SETUP_PATH ?= "NULL"
-
 
 python __anonymous () {
     package_type = d.getVar("IMAGE_PKGTYPE", True)
@@ -61,16 +60,22 @@ organize_sdk_file () {
 
     # orgnanize QIRP sample codes
     CONFIG_FILE="${WORKDIR}/${CONFIGFILE}"
-    # sed -i "s/\${CUST_ID}/${CUST_ID}/g" ${CONFIG_FILES}
+    sed -i "s/CUST_ID/${CUST_ID}/g" ${CONFIG_FILE}
     jq -c '.samples[]' $CONFIG_FILE | while read line; do
         name=$(echo $line | jq -r '.name')
         oss_channel=$(echo $line | jq -r '.oss_channel')
+        chipset_support=$(echo $line | jq -r '.chipset_support')
         from_uri=$(echo $line | jq -r '.from_uri')
         from_local="${WORKSPACE}/$(echo $line | jq -r '.from_local')"
         to="${SSTATE_IN_DIR}/${SDK_PN}/$(echo $line | jq -r '.to')"
 
+        if [[ $chipset_support != *${MACHINE}* ]];then
+            bbnote "Sample $name has not support on ${MACHINE} ..."
+            continue
+        fi
+
         if [[ "$oss_channel" == "false" && "$oss_channel" != "${OSS_CHANNEL_FLAG}" ]]; then
-            bbnote "Skipping $name ..."
+            bbnote "Skipping $name cause of channel mismatch ..."
             continue
         fi
 
@@ -89,15 +94,14 @@ organize_sdk_file () {
         if [ -d "$from_local$name" ]; then
             cp -r $from_local$name $to
         fi
-
     done
 
     # orgnanize toolchain
-    if ls ${TOOLCHAIN_PATH}/* >/dev/null 2>&1; then
+    if ls ${TOOLCHAIN_PATH}/${DISTRO}-${SDKMACHINE}-*-${TUNE_PKGARCH}-${MACHINE}-toolchain-${SDK_VERSION}.* >/dev/null 2>&1; then
         install -d ${SSTATE_IN_DIR}/${SDK_PN}/toolchain
-        cp -r ${TOOLCHAIN_PATH}/* ${SSTATE_IN_DIR}/${SDK_PN}/toolchain/
+        cp -r ${TOOLCHAIN_PATH}/${DISTRO}-${SDKMACHINE}-*-${TUNE_PKGARCH}-${MACHINE}-toolchain-${SDK_VERSION}.* ${SSTATE_IN_DIR}/${SDK_PN}/toolchain/
     else
-        bbwarn "No SDK Toolchain found in ${TOOLCHAIN_PATH}, Please Note it!"
+        bbwarn "No Standard SDK Toolchain found in ${TOOLCHAIN_PATH}, Please Note it!"
     fi
 
     # orgnanize tools
