@@ -7,6 +7,7 @@ OS_TYPE=""
 OPKG_CONF="/etc/opkg/opkg.conf"
 SDK_PATH="/usr/bin"
 SDK_LD_LIBRARY_PATH="/usr/lib"
+SDK_LD_LIBRARY_PATH_EX="/lib"
 SDK_GST_PLUGIN_PATH="/usr/lib/gstreamer-1.0"
 SDK_AMENT_PREFIX_PATH="/usr"
 
@@ -51,9 +52,9 @@ function add_var() {
 
     if [[ ":${LD_LIBRARY_PATH}:" != *":${prefix}${SDK_LD_LIBRARY_PATH}:"* ]]; then
         if [ -n "$LD_LIBRARY_PATH" ]; then
-            export LD_LIBRARY_PATH=${prefix}${SDK_LD_LIBRARY_PATH}:${LD_LIBRARY_PATH}
+            export LD_LIBRARY_PATH=${prefix}${SDK_LD_LIBRARY_PATH}:${prefix}${SDK_LD_LIBRARY_PATH_EX}:${LD_LIBRARY_PATH}
         else
-            export LD_LIBRARY_PATH=${prefix}${SDK_LD_LIBRARY_PATH}
+            export LD_LIBRARY_PATH=${prefix}${SDK_LD_LIBRARY_PATH}:${prefix}${SDK_LD_LIBRARY_PATH_EX}
         fi
     fi
 
