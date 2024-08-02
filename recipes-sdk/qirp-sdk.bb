@@ -21,10 +21,22 @@ SDK_PN = "qirp-sdk"
 PV = "2.0.0"
 
 # The functionality of qirp SDK
-DEPENDS += "jq-native git-native"
-DEPENDS += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'qti-qirf', "", d)}"
-DEPENDS += "${@bb.utils.contains_any('MACHINE', 'qcm6490 kalama', 'qti-qnn', "", d)}"
-DEPENDS += "${@bb.utils.contains_any('MACHINE', 'qcm6490', 'qti-qim-product-sdk', "", d)}"
+DEPENDS:append = " \
+    jq-native \
+    git-native \
+    qti-qirf \
+    qti-qnn \
+    qti-qim-product-sdk \
+    "
+
+DEPENDS:remove:qcom-base-bsp = " \
+    qti-qnn \
+    qti-qim-product-sdk \
+    "
+
+DEPENDS:remove:kalama = " \
+    qti-qim-product-sdk \
+    "
 
 # The runtime dependency for qirp sdk sample
 RDEPENDS:${PN} = "qirf-sdk"
