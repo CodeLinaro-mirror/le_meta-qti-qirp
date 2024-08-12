@@ -9,4 +9,14 @@ SDKSPATH = "${DEPLOY_DIR}/qim_prod_sdk_artifacts/qim-prod-sdk_*.tar.gz"
 
 do_fetch_extra[depends] += "${@bb.utils.contains_any('BBFILE_COLLECTIONS', 'qcom-qim-product-sdk', 'qim-product-sdk:do_generate_qim_prod_sdk', '', d)}"
 
+# Build sstate cache is old, so disable incremental build in internal
+# Not include in external layer, this flag is set for internal only.
+do_fetch_extra[nostamp] = "1"
+
 SYSROOT_DIRS_IGNORE += "/${PN}/runtime"
+
+# skip unnecessary ipk/deb packages
+PKGS_SKIP = "qnn \
+             qnn-dev \
+             qnn-dbg \
+            "

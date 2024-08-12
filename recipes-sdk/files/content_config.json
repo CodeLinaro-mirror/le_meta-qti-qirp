@@ -33,13 +33,13 @@
         {
             "name": "qti-qnn",
             "description":"QNN SDK",
-            "version": "2.19.0",
-            "hashsum": "41cceff03fc2539f7d2a6eb556f775b3",
+            "version": "v2.22.0.240425",
+            "hashsum": "2840b0df120ca9a26ad7bddfeeeece75",
             "pickup_files": [
                 {
                     "to": "/opt/qcom/qirp-sdk/include/",
                     "from": [
-                        "qti-qnn/include/*"
+                        "qti-qnn/include/QNN/*"
                     ],
                     "tag": "QNN header files"
                 },
@@ -92,6 +92,7 @@
         {
             "name": "qirp_nodes",
             "oss_channel": "true",
+            "chipset_support": "qcm6490",
             "from_uri": "",
             "from_local": "robotics/qirp-oss/",
             "to": "sample-code/"
@@ -99,6 +100,7 @@
         {
             "name": "auto-explore",
             "oss_channel": "false",
+            "chipset_support": "qcm6490",
             "from_uri": "",
             "from_local": "robotics/robotics-prop/",
             "to": "sample-code/qirp_nodes/navigation_nodes/"
@@ -106,6 +108,7 @@
         {
             "name": "vio",
             "oss_channel": "false",
+            "chipset_support": "qcm6490",
             "from_uri": "",
             "from_local": "robotics/robotics-prop/",
             "to": "sample-code/qirp_nodes/navigation_nodes/"
@@ -113,6 +116,7 @@
         {
             "name": "followme",
             "oss_channel": "false",
+            "chipset_support": "qcm6490",
             "from_uri": "",
             "from_local": "robotics/robotsdk/",
             "to": "sample-code/qirp_nodes/navigation_nodes/"
@@ -120,9 +124,34 @@
         {
             "name": "vslam",
             "oss_channel": "false",
+            "chipset_support": "qcm6490",
             "from_uri": "",
             "from_local": "robotics/robotics-prop/",
             "to": "sample-code/qirp_nodes/navigation_nodes/"
+        },
+        {
+            "name": "qrb_ros_imu",
+            "oss_channel": "true",
+            "chipset_support": "kalama",
+            "from_uri": "",
+            "from_local": "vendor/qcom/opensource/qrb-ros-capacity/",
+            "to": "sample-code/qirp_nodes/perception_nodes/"
+        },
+        {
+            "name": "qrb_ros_system_monitor",
+            "oss_channel": "true",
+            "chipset_support": "kalama",
+            "from_uri": "",
+            "from_local": "vendor/qcom/opensource/qrb-ros-capacity/",
+            "to": "sample-code/qirp_nodes/perception_nodes/"
+        },
+        {
+            "name": "ocr_service",
+            "oss_channel": "true",
+            "chipset_support": "kalama",
+            "from_uri": "",
+            "from_local": "robotics/qirp-oss/qirp_nodes/ai_nodes/",
+            "to": "sample-code/ai_codes_nodes/ocr_service/"
         }
       ]
 }
