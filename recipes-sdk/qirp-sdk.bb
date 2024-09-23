@@ -38,5 +38,9 @@ DEPENDS:remove:kalama = " \
     qti-qim-product-sdk \
     "
 
+DEPENDS:remove:qcs8300 = " \
+    qti-qim-product-sdk \
+    "
+
 # The runtime dependency for qirp sdk sample
 RDEPENDS:${PN} = "qirf-sdk"
