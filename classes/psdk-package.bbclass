@@ -86,9 +86,7 @@ organize_sdk_file () {
             repo=$(echo $from_uri | sed -e 's/;branch=.*//')
             branch=$(echo $from_uri | sed -e 's/.*;branch=//')
 
-            rm -rf $from_local
-
-            git clone -b $branch $repo $from_local
+            git clone -b $branch $repo $to$name
         fi
 
         if [ -d "$from_local$name" ]; then

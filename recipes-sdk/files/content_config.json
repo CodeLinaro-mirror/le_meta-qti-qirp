@@ -33,8 +33,8 @@
         {
             "name": "qti-qnn",
             "description":"QNN SDK",
-            "version": "v2.22.0.240425",
-            "hashsum": "2840b0df120ca9a26ad7bddfeeeece75",
+            "version": "latest",
+            "hashsum": "latest",
             "pickup_files": [
                 {
                     "to": "/opt/qcom/qirp-sdk/include/",
@@ -90,12 +90,20 @@
     ],
     "samples": [
         {
-            "name": "qirp_nodes",
+            "name": "samples",
             "oss_channel": "true",
             "chipset_support": "qcs6490-rb3gen2-vision-kit",
             "from_uri": "",
             "from_local": "robotics/qirp-oss/",
-            "to": "sample-code/"
+            "to": "qirp-nodes/"
+        },
+        {
+            "name": "qrb-ros",
+            "oss_channel": "true",
+            "chipset_support": "qcs6490-rb3gen2-vision-kit",
+            "from_uri": "",
+            "from_local": "robotics/qirp-oss/",
+            "to": "qirp-nodes/"
         },
         {
             "name": "auto-explore",
@@ -103,7 +111,7 @@
             "chipset_support": "qcs6490-rb3gen2-vision-kit",
             "from_uri": "",
             "from_local": "robotics/robotics-prop/",
-            "to": "sample-code/qirp_nodes/navigation_nodes/"
+            "to": "qirp-nodes/samples/navigation_nodes/"
         },
         {
             "name": "vio",
@@ -111,7 +119,7 @@
             "chipset_support": "qcs6490-rb3gen2-vision-kit",
             "from_uri": "",
             "from_local": "robotics/robotics-prop/",
-            "to": "sample-code/qirp_nodes/navigation_nodes/"
+            "to": "qirp-nodes/samples/navigation_nodes/"
         },
         {
             "name": "followme",
@@ -119,7 +127,7 @@
             "chipset_support": "qcs6490-rb3gen2-vision-kit",
             "from_uri": "",
             "from_local": "robotics/robotsdk/",
-            "to": "sample-code/qirp_nodes/navigation_nodes/"
+            "to": "qirp-nodes/samples/navigation_nodes/"
         },
         {
             "name": "vslam",
@@ -127,7 +135,7 @@
             "chipset_support": "qcs6490-rb3gen2-vision-kit",
             "from_uri": "",
             "from_local": "robotics/robotics-prop/",
-            "to": "sample-code/qirp_nodes/navigation_nodes/"
+            "to": "qirp-nodes/samples/navigation_nodes/"
         },
         {
             "name": "qrb_ros_imu",
@@ -135,7 +143,7 @@
             "chipset_support": "kalama",
             "from_uri": "",
             "from_local": "vendor/qcom/opensource/qrb-ros-capacity/",
-            "to": "sample-code/qirp_nodes/perception_nodes/"
+            "to": "qirp-nodes/qrb-ros/perception_nodes/"
         },
         {
             "name": "qrb_ros_system_monitor",
@@ -143,7 +151,7 @@
             "chipset_support": "kalama",
             "from_uri": "",
             "from_local": "vendor/qcom/opensource/qrb-ros-capacity/",
-            "to": "sample-code/qirp_nodes/perception_nodes/"
+            "to": "qirp-nodes/qrb-ros/perception_nodes/"
         },
         {
             "name": "ocr_service",
