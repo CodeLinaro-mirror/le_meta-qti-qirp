@@ -160,6 +160,14 @@
             "from_uri": "",
             "from_local": "robotics/qirp-oss/qirp_nodes/ai_nodes/",
             "to": "sample-code/ai_codes_nodes/ocr_service/"
-        }
+        },
+	{
+	    "name": "qrb_ros_battery",
+            "oss_channel": "true",
+            "chipset_support": "kalama",
+            "from_uri": "",
+            "from_local": "vendor/qcom/opensource/qrb-ros-capacity/",
+            "to": "sample-code/qirp_nodes/perception_nodes/"
+	}
       ]
 }
