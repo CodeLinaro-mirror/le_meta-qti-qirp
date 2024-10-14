@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: BSD-3-Clause-Clear
 
 SSTATETASKS += "do_generate_product_sdk "
-SSTATE_OUT_DIR = "${DEPLOY_DIR}/qirpsdk_artifacts/"
+SSTATE_OUT_DIR = "${DEPLOY_DIR}/qirpsdk_artifacts/${MACHINE}/"
 SSTATE_IN_DIR = "${QIRP_TOP_DIR}/${SDK_PN}"
 TMP_SSTATE_IN_DIR = "${QIRP_TOP_DIR}/${SDK_PN}_tmp"
 SAMPLES_PATH ?= "NULL"
