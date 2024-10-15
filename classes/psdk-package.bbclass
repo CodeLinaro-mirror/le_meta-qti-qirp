@@ -16,11 +16,9 @@ python __anonymous () {
     if package_type == "ipk":
         bb.build.addtask('do_package_write_ipk', 'do_populate_sysroot', 'do_packagedata', d)
         bb.build.addtask('do_generate_product_sdk', 'do_populate_sysroot', 'do_package_write_ipk', d)
-        d.appendVarFlag('do_package_write_ipk', 'prefuncs', ' do_reorganize_pkg_dir')
     elif package_type == "deb":
         bb.build.addtask('do_package_write_deb', 'do_populate_sysroot', 'do_packagedata', d)
         bb.build.addtask('do_generate_product_sdk', 'do_populate_sysroot', 'do_package_write_deb', d)
-        d.appendVarFlag('do_package_write_deb', 'prefuncs', ' do_reorganize_pkg_dir')
 }
 
 addtask do_generate_product_sdk_setscene
