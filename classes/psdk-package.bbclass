@@ -81,8 +81,7 @@ organize_sdk_file () {
 
         #create destination dir
         install -d $to
-
-        if [ -n "$from_uri" ]; then
+        if [ -n "$from_uri" && [ "$from_uri" != "null" ]; then
             repo=$(echo $from_uri | sed -e 's/;branch=.*//')
             branch=$(echo $from_uri | sed -e 's/.*;branch=//')
 
@@ -91,7 +90,17 @@ organize_sdk_file () {
 
         if [ -d "$from_local$name" ]; then
             cp -r $from_local$name $to
+            ls -al $from_local
+            bbnote "Copy sample source from $from_local$name to $to"
         fi
+
+        if [ -d "${SAMPLE_SOURCE}/$name" ]; then
+            bbnote "Copy sample source from ${SAMPLE_SOURCE}/$name to $to"
+            cp -rf ${SAMPLE_SOURCE}/$name $to
+        else
+            bbnote "Can't find  sample source from ${SAMPLE_SOURCE}/$name"
+        fi
+
     done
 
     # orgnanize toolchain
