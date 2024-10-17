@@ -90,7 +90,7 @@ python do_install () {
     componentdir = d.getVar('COMPONENTS_DIR')
     armarch = d.getVar('PACKAGE_ARCH')
     sdkname = d.getVar('SDK_PN')
-    outputdir = d.getVar('D') + "/" + sdkname
+    outputdir = d.getVar('D')
     configfile_oss = d.getVar('WORKDIR') + "/" + d.getVar('CONFIG_SELECT')
     fileslist = "/pickup_files_list_oss"
     pickup_files(configfile_oss, sysrootdir, outputdir, fileslist)
@@ -108,12 +108,4 @@ python do_install () {
     cp_cmd = "mkdir -p %s && cp %s %s" %(outputdir + SETUP_DEST_PATH, d.getVar('WORKDIR') + "/" + SETUP_SCRIPT_FILE, outputdir + SETUP_DEST_PATH)
     bb.note(cp_cmd)
     subprocess.call(cp_cmd,shell=True)
-}
-
-# add a prefunction to reorganize directory structure
-do_reorganize_pkg_dir () {
-    if ls ${PKGDEST}/${PN}/${SDK_PN}/* >/dev/null 2>&1; then
-        mv ${PKGDEST}/${PN}/${SDK_PN}/* ${PKGDEST}/${PN}/
-        rm -rf ${PKGDEST}/${PN}/${SDK_PN}
-    fi
 }
