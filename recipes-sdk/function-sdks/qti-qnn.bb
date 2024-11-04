@@ -10,8 +10,8 @@ CONFIGFILE = "${@d.getVar('CONFIG_SELECT')}"
 
 # qnn-sdk should be downloaded before compiling this recipe,
 # this recipe will unpack qnn-sdk zip, and pick up the files we needed.
-QNPSDK_SRC_VER="2.25.0.240728"
-QNPSDK_SRC_SHID="c7395bd25a99c20f6a84ec6ecdba21c0cd7ccc4cd2b9450956ea69fd95f4e8f8"
+QNPSDK_SRC_VER="2.27.0.240926"
+QNPSDK_SRC_SHID="7bc0e6a642cd0281ab0337ad901024fb64a8960de1c848b1ca89f14e93ee35f8"
 SRC_URI = "https://softwarecenter.qualcomm.com/api/download/software/qualcomm_neural_processing_sdk/v${QNPSDK_SRC_VER}.zip"
 SRC_URI[sha256sum] = "${QNPSDK_SRC_SHID}"
 
