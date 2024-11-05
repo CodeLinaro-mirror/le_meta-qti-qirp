@@ -90,84 +90,82 @@
     ],
     "samples": [
         {
-            "name": "samples",
-            "oss_channel": "true",
-            "chipset_support": "qcs6490-rb3gen2-vision-kit",
-            "from_uri": "",
-            "from_local": "robotics/qirp-oss/",
-            "to": "qirp-nodes/"
-        },
-        {
-            "name": "qrb-ros",
-            "oss_channel": "true",
-            "chipset_support": "qcs6490-rb3gen2-vision-kit",
-            "from_uri": "",
-            "from_local": "robotics/qirp-oss/",
-            "to": "qirp-nodes/"
-        },
-        {
             "name": "auto-explore",
             "oss_channel": "false",
             "chipset_support": "qcs6490-rb3gen2-vision-kit",
-            "from_uri": "",
-            "from_local": "robotics/robotics-prop/",
-            "to": "qirp-nodes/samples/navigation_nodes/"
+            "to": "qirp-samples/demos/navigation/"
         },
         {
             "name": "vio",
             "oss_channel": "false",
             "chipset_support": "qcs6490-rb3gen2-vision-kit",
-            "from_uri": "",
-            "from_local": "robotics/robotics-prop/",
-            "to": "qirp-nodes/samples/navigation_nodes/"
+            "to": "qirp-samples/demos/navigation/"
         },
         {
             "name": "followme",
             "oss_channel": "false",
             "chipset_support": "qcs6490-rb3gen2-vision-kit",
-            "from_uri": "",
-            "from_local": "robotics/robotsdk/",
-            "to": "qirp-nodes/samples/navigation_nodes/"
+            "to": "qirp-samples/demos/navigation/"
         },
         {
-            "name": "vslam",
+            "name": "mono-vslam",
             "oss_channel": "false",
             "chipset_support": "qcs6490-rb3gen2-vision-kit",
-            "from_uri": "",
-            "from_local": "robotics/robotics-prop/",
-            "to": "qirp-nodes/samples/navigation_nodes/"
+            "to": "qirp-samples/demos/navigation/vslam/"
+        },
+        {
+            "name": "stereo-vslam",
+            "oss_channel": "false",
+            "chipset_support": "qcs6490-rb3gen2-vision-kit",
+            "to": "qirp-samples/demos/navigation/vslam/"
+        },
+        {
+            "name": "depth-vslam",
+            "oss_channel": "false",
+            "chipset_support": "qcs6490-rb3gen2-vision-kit",
+            "to": "qirp-samples/demos/navigation/vslam/"
         },
         {
             "name": "qrb_ros_imu",
             "oss_channel": "true",
-            "chipset_support": "kalama",
-            "from_uri": "",
-            "from_local": "vendor/qcom/opensource/qrb-ros-capacity/",
-            "to": "qirp-nodes/qrb-ros/perception_nodes/"
+            "chipset_support": "kalama qcs6490-rb3gen2-vision-kit",
+            "to": "qirp-samples/ros-samples/platform/"
         },
         {
             "name": "qrb_ros_system_monitor",
             "oss_channel": "true",
-            "chipset_support": "kalama",
+            "chipset_support": "kalama qcs6490-rb3gen2-vision-kit",
+            "from_local": "robotics/qirp-oss/qrb-ros/platform/",
+            "to": "qirp-samples/ros-samples/platform/"
+        },
+        {
+            "name": "qrb_ros_battery",
+            "oss_channel": "true",
+            "chipset_support": "kalama qcs6490-rb3gen2-vision-kit",
+            "to": "qirp-samples/ros-samples/platform/"
+        },
+        {
+            "name": "qrb_ros_gpio",
+            "oss_channel": "true",
+            "chipset_support": "qcs6490-rb3gen2-vision-kit",
             "from_uri": "",
-            "from_local": "vendor/qcom/opensource/qrb-ros-capacity/",
-            "to": "qirp-nodes/qrb-ros/perception_nodes/"
+            "from_local": "robotics/qirp-oss/samples/add-ons/GPIO-samples-gpiod/",
+            "to": "qirp-samples/ros-samples/platform/"
+        },
+        {
+            "name": "qrb_ros_gpio_interfaces",
+            "oss_channel": "true",
+            "chipset_support": "qcs6490-rb3gen2-vision-kit",
+            "from_uri": "",
+            "from_local": "robotics/qirp-oss/samples/add-ons/GPIO-samples-gpiod/",
+            "to": "qirp-samples/ros-samples/platform/"
         },
         {
             "name": "ocr_service",
             "oss_channel": "true",
-            "chipset_support": "kalama",
-            "from_uri": "",
-            "from_local": "robotics/qirp-oss/qirp_nodes/ai_nodes/",
-            "to": "sample-code/ai_codes_nodes/ocr_service/"
-        },
-	{
-	    "name": "qrb_ros_battery",
-            "oss_channel": "true",
-            "chipset_support": "kalama",
-            "from_uri": "",
-            "from_local": "vendor/qcom/opensource/qrb-ros-capacity/",
-            "to": "sample-code/qirp_nodes/perception_nodes/"
-	}
+            "chipset_support": "kalama qcs6490-rb3gen2-vision-kit",
+            "from_local": "robotics/qirp-oss/samples/ai_nodes/",
+            "to": "qirp-samples/ros-samples/platform/"
+        }
       ]
 }
