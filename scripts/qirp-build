@@ -6,9 +6,16 @@
 
 IMAGE_NAME="qcom-robotics-console-image"
 QIRP_NAME="qirp-sdk"
-SAMPLE_DIR="sample-code"
+SAMPLE_DIR="qirp-nodes"
 TOPDIR="$(pwd)/../"
-DEPLOY_DIR="tmp-glibc/deploy/qirpsdk_artifacts"
+MACHINE=$(grep "^MACHINE =" ./conf/auto.conf | awk -F '=' '{print $2}' | tr -d ' "')
+
+# adapt to anothers mode
+if [ -z "$MACHINE" ]; then
+    MACHINE=$(grep "^MACHINE ?=" ./conf/auto.conf | awk -F '=' '{print $2}' | tr -d ' "')
+fi
+
+DEPLOY_DIR="tmp-glibc/deploy/qirpsdk_artifacts/${MACHINE}"
 FUNCTION_SDK="qirf-sdk"
 QIRF_PROP_API_SCRIPT="layers/meta-qti-robotics-prop/scripts/qirf_prop_api_check.sh"
 
@@ -143,9 +150,6 @@ check_dependencies() {
 }
 
 compile_qirp(){
-    # Generate image and function sdk
-    bitbake $IMAGE_NAME || exit 1
-
     # Generate standard SDK to provide toolchain...
     if ls $(pwd)/tmp-glibc/deploy/sdk/*toolchain*.sh &> /dev/null; then
         echo "Standard SDK has been ready, skip generation"
@@ -156,6 +160,8 @@ compile_qirp(){
         echo
         bitbake $IMAGE_NAME -c populate_sdk || exit 1
     fi
+
+    bitbake $IMAGE_NAME || exit 1
 
     # Generate QIRP SDK...
     echo "Generating QIRP SDK with:"

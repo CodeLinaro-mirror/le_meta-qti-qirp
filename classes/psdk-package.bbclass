@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: BSD-3-Clause-Clear
 
 SSTATETASKS += "do_generate_product_sdk "
-SSTATE_OUT_DIR = "${DEPLOY_DIR}/qirpsdk_artifacts/"
+SSTATE_OUT_DIR = "${DEPLOY_DIR}/qirpsdk_artifacts/${MACHINE}/"
 SSTATE_IN_DIR = "${QIRP_TOP_DIR}/${SDK_PN}"
 TMP_SSTATE_IN_DIR = "${QIRP_TOP_DIR}/${SDK_PN}_tmp"
 SAMPLES_PATH ?= "NULL"
@@ -16,11 +16,9 @@ python __anonymous () {
     if package_type == "ipk":
         bb.build.addtask('do_package_write_ipk', 'do_populate_sysroot', 'do_packagedata', d)
         bb.build.addtask('do_generate_product_sdk', 'do_populate_sysroot', 'do_package_write_ipk', d)
-        d.appendVarFlag('do_package_write_ipk', 'prefuncs', ' do_reorganize_pkg_dir')
     elif package_type == "deb":
         bb.build.addtask('do_package_write_deb', 'do_populate_sysroot', 'do_packagedata', d)
         bb.build.addtask('do_generate_product_sdk', 'do_populate_sysroot', 'do_package_write_deb', d)
-        d.appendVarFlag('do_package_write_deb', 'prefuncs', ' do_reorganize_pkg_dir')
 }
 
 addtask do_generate_product_sdk_setscene
@@ -81,23 +79,30 @@ organize_sdk_file () {
 
         #create destination dir
         install -d $to
-
-        if [ -n "$from_uri" ]; then
+        if [ -n "$from_uri" && [ "$from_uri" != "null" ]; then
             repo=$(echo $from_uri | sed -e 's/;branch=.*//')
             branch=$(echo $from_uri | sed -e 's/.*;branch=//')
 
-            rm -rf $from_local
-
-            git clone -b $branch $repo $from_local
+            git clone -b $branch $repo $to$name
         fi
 
         if [ -d "$from_local$name" ]; then
             cp -r $from_local$name $to
+            ls -al $from_local
+            bbnote "Copy sample source from $from_local$name to $to"
         fi
+
+        if [ -d "${SAMPLE_SOURCE}/$name" ]; then
+            bbnote "Copy sample source from ${SAMPLE_SOURCE}/$name to $to"
+            cp -rf ${SAMPLE_SOURCE}/$name $to
+        else
+            bbnote "Can't find  sample source from ${SAMPLE_SOURCE}/$name"
+        fi
+
     done
 
     # orgnanize toolchain
-    if ls ${TOOLCHAIN_PATH}/* | grep -v ext >/dev/null 2>&1; then
+    if ls ${TOOLCHAIN_PATH}/ | grep -v ext >/dev/null 2>&1; then
         install -d ${SSTATE_IN_DIR}/${SDK_PN}/toolchain
         find ${TOOLCHAIN_PATH} -type f -not -name "*ext*" -exec cp {} ${SSTATE_IN_DIR}/${SDK_PN}/toolchain/ \;
     else

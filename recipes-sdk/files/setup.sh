@@ -71,5 +71,8 @@ else
   if [ ! -h $SDKTARGETSYSROOT/usr/include/platform_config.h ]; then
     ln -sf $SDK_TOP_DIR/sample-code/Product_SDK_Samples/Applications/platform_config.h $SDKTARGETSYSROOT/usr/include/platform_config.h
   fi
+  if [ -d "$SDKTARGETSYSROOT" ]; then
+    ln -sf $SDKTARGETSYSROOT/usr/src/debug/camxlib-kt/1.0-r0/vendor/qcom/proprietary/camx-api-kt/camx/service/system $SDKTARGETSYSROOT/usr/include/system
+  fi
   echo "setup qirp sysroot done!"
 fi

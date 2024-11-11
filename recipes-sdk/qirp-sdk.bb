@@ -1,7 +1,6 @@
 #License applicable to the recipe file only,  not to the packages installed by this recipe.
 LICENSE = "BSD-3-Clause-Clear"
 
-require sample-code.inc
 inherit psdk-base psdk-package psdk-pickup
 
 CONFIGFILE = "${@d.getVar('CONFIG_SELECT')}"
