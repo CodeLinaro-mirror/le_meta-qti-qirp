@@ -72,7 +72,10 @@ else
     ln -sf $SDK_TOP_DIR/sample-code/Product_SDK_Samples/Applications/platform_config.h $SDKTARGETSYSROOT/usr/include/platform_config.h
   fi
   if [ -d "$SDKTARGETSYSROOT" ]; then
-    ln -sf $SDKTARGETSYSROOT/usr/src/debug/camxlib-kt/1.0-r0/vendor/qcom/proprietary/camx-api-kt/camx/service/system $SDKTARGETSYSROOT/usr/include/system
+      QIRP_TEMP_LN_PATH=$(find $SDKTARGETSYSROOT -type f -name "camera_metadata.h" -exec dirname {} \;)
+      if [ -n "$QIRP_TEMP_LN_PATH" ]; then
+          ln -sf $QIRP_TEMP_LN_PATH $SDKTARGETSYSROOT/usr/include/system
+      fi
   fi
   echo "setup qirp sysroot done!"
 fi
