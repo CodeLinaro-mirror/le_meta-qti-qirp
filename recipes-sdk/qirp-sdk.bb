@@ -43,3 +43,10 @@ INHIBIT_SYSROOT_STRIP = "1"
 EXCLUDE_FROM_SHLIBS = "1"
 INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
 INHIBIT_PACKAGE_STRIP = "1"
+
+do_fix_hexagon(){
+    cd ${D}/opt/qcom/qirp-sdk/lib/aarch64-oe-linux-gcc11.2/
+    ln -sf ../hexagon-v73/unsigned/libQnnHtpV73.so libQnnHtpV73.so
+    ln -sf ../hexagon-v73/unsigned/libQnnHtpV73Skel.so libQnnHtpV73Skel.so
+}
+do_install[postfuncs] += "do_fix_hexagon"
