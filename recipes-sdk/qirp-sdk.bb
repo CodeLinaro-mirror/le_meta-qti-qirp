@@ -39,3 +39,7 @@ DEPENDS:remove:kalama = " \
 
 # The runtime dependency for qirp sdk sample
 RDEPENDS:${PN} = "qirf-sdk"
+INHIBIT_SYSROOT_STRIP = "1"
+EXCLUDE_FROM_SHLIBS = "1"
+INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
+INHIBIT_PACKAGE_STRIP = "1"
