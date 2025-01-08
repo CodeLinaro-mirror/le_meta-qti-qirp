@@ -71,6 +71,11 @@ else
   if [ ! -h $SDKTARGETSYSROOT/usr/include/platform_config.h ]; then
     ln -sf $SDK_TOP_DIR/sample-code/Product_SDK_Samples/Applications/platform_config.h $SDKTARGETSYSROOT/usr/include/platform_config.h
   fi
-
+  if [ -d "$SDKTARGETSYSROOT" ]; then
+      QIRP_TEMP_LN_PATH=$(find $SDKTARGETSYSROOT -type f -name "camera_metadata.h" -exec dirname {} \;)
+      if [ -n "$QIRP_TEMP_LN_PATH" ]; then
+          ln -sf $QIRP_TEMP_LN_PATH $SDKTARGETSYSROOT/usr/include/system
+      fi
+  fi
   echo "setup qirp sysroot done!"
 fi
